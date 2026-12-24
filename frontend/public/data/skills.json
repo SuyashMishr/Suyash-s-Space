@@ -3,168 +3,137 @@
     "frontend": [
       {
         "name": "React.js",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "JavaScript",
-        "level": "expert",
-        "yearsOfExperience": 2
+        "level": "expert"
       },
       {
         "name": "TypeScript",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       },
       {
         "name": "HTML5",
-        "level": "expert",
-        "yearsOfExperience": 2
+        "level": "expert"
       },
       {
         "name": "CSS3",
-        "level": "expert",
-        "yearsOfExperience": 2
+        "level": "expert"
       },
       {
         "name": "Tailwind CSS",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       },
       {
         "name": "Next.js",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       }
     ],
     "backend": [
       {
         "name": "Node.js",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "Express.js",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "Python",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "Django",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       },
       {
         "name": "FastAPI",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       },
       {
         "name": "RESTful APIs",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "GraphQL",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       }
     ],
     "database": [
       {
         "name": "MongoDB",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "MySQL",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       }
     ],
     "ai_ml": [
       {
         "name": "Machine Learning",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "Deep Learning",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "TensorFlow",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "PyTorch",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "Scikit-learn",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       },
       {
         "name": "Pandas",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "NumPy",
-        "level": "expert",
-        "yearsOfExperience": 1
+        "level": "expert"
       },
       {
         "name": "Hugging Face Transformers",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       }
     ],
     "cloud_devops": [
       {
         "name": "Docker",
-        "level": "advanced",
-        "yearsOfExperience": 1
+        "level": "advanced"
       },
       {
         "name": "Kubernetes",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "Google Cloud Platform",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       }
     ],
     "tools": [
       {
         "name": "Git",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "GitHub",
-        "level": "intermediate",
-        "yearsOfExperience": 1
+        "level": "intermediate"
       },
       {
         "name": "VS Code",
-        "level": "expert",
-        "yearsOfExperience": 2
+        "level": "expert"
       },
       {
         "name": "Postman",
-        "level": "advanced",
-        "yearsOfExperience": 2
+        "level": "advanced"
       }
     ]
   },

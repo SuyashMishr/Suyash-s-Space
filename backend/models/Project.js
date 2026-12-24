@@ -77,6 +77,8 @@ const projectSchema = new mongoose.Schema({
     enum: ['public', 'private', 'restricted'],
     default: 'private'
   },
+  currentProgress: [String],
+  upcomingFeatures: [String],
   tags: [{
     type: String,
     trim: true

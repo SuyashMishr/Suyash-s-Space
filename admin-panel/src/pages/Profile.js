@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Camera, Upload, User, FileText, Save, AlertCircle, CheckCircle } from 'lucide-react';
+import { Camera, Upload, User, FileText, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
+
+const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:4000';
 
 const Profile = () => {
   const [profile, setProfile] = useState({
@@ -25,7 +27,7 @@ const Profile = () => {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/admin/profile`, {
+      const response = await fetch(`${apiUrl}/api/admin/profile`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -35,7 +37,7 @@ const Profile = () => {
         const data = await response.json();
         setProfile(data);
         if (data.profilePhoto) {
-          setPhotoPreview(`${process.env.REACT_APP_API_URL}${data.profilePhoto}`);
+          setPhotoPreview(`${apiUrl}${data.profilePhoto}`);
         }
       }
     } catch (error) {
@@ -91,7 +93,7 @@ const Profile = () => {
       }
 
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/admin/profile`, {
+      const response = await fetch(`${apiUrl}/api/admin/profile`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -154,7 +156,7 @@ const Profile = () => {
               </div>
               <div className="flex-1">
                 <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
-                  Upload a professional profile photo. This will be displayed on your portfolio homepage.
+                  Your photo, name, position, bio, location and website appear on the public portfolio. Your account email and phone stay private.
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   Recommended: 400x400px, JPG or PNG, max 5MB
@@ -276,7 +278,7 @@ const Profile = () => {
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
                     <Upload className="w-8 h-8 mb-3 text-gray-400" />
                     <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
-                      <span className="font-semibold">Click to upload</span> your resume
+                      <span className="font-semibold">Click to upload</span> a private résumé copy
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       PDF, DOC or DOCX (max 10MB)

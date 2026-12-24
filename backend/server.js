@@ -20,6 +20,7 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 // Security middleware
+mongoose.set("bufferCommands", false);
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
@@ -57,6 +58,7 @@ const limiter = rateLimit({
   }
 });
 
+if (process.env.RENDER) app.set('trust proxy', 1);
 app.use(limiter);
 
 // Stricter rate limiting for auth routes (temporarily increased for testing)
@@ -71,13 +73,14 @@ app.use(compression());
 app.use(morgan('combined'));
 app.use(cors({
   origin: [
+    process.env.FRONTEND_URL, process.env.ADMIN_PANEL_URL,
     'https://suyashspace.netlify.app',
     'https://suyash-s-space-1.onrender.com',
     'http://localhost:3000',
     'http://localhost:3001',
     'http://localhost:3002',  // Admin panel URL
     'http://localhost:3003'   // Frontend URL
-  ],
+  ].filter(Boolean),
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
@@ -92,11 +95,18 @@ app.use((req, res, next) => {
   next();
 });
 
-// MongoDB connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb+srv://new_user-31:k1vVfeD4rKWdsu20@cluster0.14ldhro.mongodb.net/portfolio')
-.then(() => console.log('✅ Connected to MongoDB'))
-.catch(err => console.error('❌ MongoDB connection error:', err));
+const { router: portfolioRoutes, initializePortfolio } = require('./routes/portfolio');
+let ready = false;
+if (process.env.MONGODB_URI) {
+  mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
+    .then(initializePortfolio)
+    .then(() => { ready = true; })
+    .catch(() => console.error('MongoDB connection or portfolio initialization failed'));
+} else {
+  console.error('MONGODB_URI is required for database access');
+}
 
+app.use('/api/portfolio', portfolioRoutes);
 // Routes
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/projects', projectRoutes);
@@ -107,7 +117,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/profile', profileRoutes);
 
 // Serve uploaded files with proper CORS headers
-app.use('/uploads', (req, res, next) => {
+app.use('/uploads/profile', (req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
   res.header('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept, Origin');
@@ -116,19 +126,15 @@ app.use('/uploads', (req, res, next) => {
   res.header('Cross-Origin-Resource-Policy', 'cross-origin');
   res.header('Cross-Origin-Embedder-Policy', 'unsafe-none');
   next();
-}, express.static(path.join(__dirname, 'uploads')));
+}, express.static(path.join(__dirname, 'uploads/profile')));
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'OK',
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV || 'development',
-    services: {
-      database: 'connected',
-      ai_service: 'available'
-    },
-    confidential: true
+  const connected = mongoose.connection.readyState === 1;
+  const healthy = connected && ready;
+  res.status(healthy ? 200 : 503).json({
+    status: healthy ? 'OK' : 'unavailable',
+    services: { database: connected ? 'connected' : 'unavailable', portfolio: healthy }
   });
 });
 
@@ -151,6 +157,7 @@ app.get('/api/notice', (req, res) => {
 });
 
 // 404 handler
+app.get('/', (req, res) => res.send('Portfolio API'));
 app.use('*', (req, res) => {
   res.status(404).json({
     error: 'Endpoint not found',
@@ -171,8 +178,4 @@ app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`🔒 Confidential portfolio backend active`);
 });
-app.get('/', (req, res) => {
-  res.send('🟢 Portfolio backend is running');
-});
-
 module.exports = app;

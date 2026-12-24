@@ -1,0 +1,55 @@
+[
+  {
+    "company": "Department of Science & Technology, Government of India",
+    "position": "Project Associate",
+    "location": "Remote",
+    "startDate": "2025-04-21",
+    "endDate": null,
+    "current": true,
+    "description": "Built a multilingual teaching assistant to help teachers plan lessons and generate assessments for schools with limited resources.",
+    "achievements": [
+      "Developed a question generator using Hugging Face Transformers.",
+      "Added retrieval to ground answers in curriculum material.",
+      "Used profiling tools to identify performance bottlenecks."
+    ],
+    "technologies": [
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "Docker",
+      "Kubernetes",
+      "TensorFlow",
+      "JavaScript",
+      "Python",
+      "FastAPI",
+      "Git",
+      "GitHub"
+    ],
+    "confidential": false
+  },
+  {
+    "company": "IFACET, IIT Kanpur",
+    "position": "Training Program",
+    "location": "Remote",
+    "startDate": "2024-06-10",
+    "endDate": "2024-08-10",
+    "current": false,
+    "description": "Built two MERN applications during a full-stack development program.",
+    "achievements": [
+      "Built a file sharing app with drag-and-drop uploads and shareable links.",
+      "Developed Photo-Social, a photo sharing app.",
+      "Implemented JWT authentication and rate limiting."
+    ],
+    "technologies": [
+      "Tailwind CSS",
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "JavaScript",
+      "Bootstrap",
+      "GitHub"
+    ],
+    "confidential": false
+  }
+]

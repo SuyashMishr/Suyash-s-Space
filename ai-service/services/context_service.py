@@ -45,7 +45,9 @@ class ContextService:
     async def _load_portfolio_data(self):
         """Load portfolio data from various sources"""
         # Load from data directory
-        data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+        data_dir = os.getenv("CONTEXT_DATA_DIR", os.path.join(os.path.dirname(__file__), "..", "..", "backend", "data"))
+        if not os.path.isdir(data_dir):
+            data_dir = os.path.join(os.path.dirname(__file__), "..", "data")
         
         # Load skills data
         skills_file = os.path.join(data_dir, "skills.json")

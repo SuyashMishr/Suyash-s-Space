@@ -1,30 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import { usePortfolio, projectSlug } from '../Portfolio';
+import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Github, Tag, CheckCircle, Clock, AlertCircle, Star } from 'lucide-react';
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Load projects and find the specific one
-    fetch('/data/projects.json')
-      .then(response => response.json())
-      .then(data => {
-        const projectSlug = id;
-        const foundProject = data.find(p => 
-          p.title.toLowerCase().replace(/\s+/g, '-') === projectSlug
-        );
-        setProject(foundProject);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error('Error loading project:', error);
-        setLoading(false);
-      });
-  }, [id]);
+  const { projects } = usePortfolio();
+  const project = projects.find(item => projectSlug(item.title) === id);
 
   const getStatusIcon = (status) => {
     switch (status) {
@@ -47,14 +30,6 @@ const ProjectDetail = () => {
         return 'bg-gray-100 dark:bg-gray-900/20 text-gray-800 dark:text-gray-300';
     }
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
 
   if (!project) {
     return (
@@ -177,7 +152,7 @@ const ProjectDetail = () => {
             </motion.section>
 
             {/* Challenges */}
-            {project.challenges && (
+            {project.challenges?.length > 0 && (
               <motion.section
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -201,7 +176,15 @@ const ProjectDetail = () => {
             )}
 
             {/* Solutions */}
-            {project.solutions && (
+            {['currentProgress', 'upcomingFeatures'].map(field => project[field]?.length > 0 && (
+              <section key={field} className="mb-8">
+                <h2 className="text-2xl font-bold dark:text-white mb-4">{field === 'currentProgress' ? 'Built so far' : 'Planned work'}</h2>
+                <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
+                  {project[field].map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </section>
+            ))}
+            {project.solutions?.length > 0 && (
               <motion.section
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -225,7 +208,7 @@ const ProjectDetail = () => {
             )}
 
             {/* Key Learnings */}
-            {project.learnings && (
+            {project.learnings?.length > 0 && (
               <motion.section
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

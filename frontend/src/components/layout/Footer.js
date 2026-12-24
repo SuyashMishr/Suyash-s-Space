@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, Linkedin, Mail, Shield, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -38,19 +38,14 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <Shield className="h-8 w-8 text-blue-600 dark:text-blue-400" />
               <span className="font-bold text-xl text-gray-900 dark:text-white">
                 Suyash Mishra
               </span>
             </div>
             <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-md">
-              MERN Full-Stack Developer & AI Engineer passionate about building scalable 
+              AI and full-stack developer building
               web applications and AI-powered solutions.
             </p>
-            <div className="flex items-center space-x-2 text-sm text-red-600 dark:text-red-400">
-              <Shield className="h-4 w-4" />
-              <span className="font-medium">CONFIDENTIAL PORTFOLIO</span>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -106,10 +101,6 @@ const Footer = () => {
             </div>
             
             <div className="flex items-center space-x-6 text-sm">
-              <div className="flex items-center space-x-2 text-red-600 dark:text-red-400">
-                <Shield className="h-4 w-4" />
-                <span>Private & Confidential</span>
-              </div>
               <div className="text-gray-600 dark:text-gray-400">
                 Built with MERN Stack
               </div>

@@ -25,6 +25,9 @@
     "zustand": "^4.4.7"
   },
   "scripts": {
+    "prebuild": "node sync-data.js",
+    "prestart": "node sync-data.js",
+    "predev": "node sync-data.js",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

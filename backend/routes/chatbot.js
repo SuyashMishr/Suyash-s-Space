@@ -43,10 +43,8 @@ router.post('/chat', chatbotLimiter, chatValidation, async (req, res) => {
     const { message, sessionId } = req.body;
     const userIP = req.ip;
 
-    // Log the chat request (for monitoring)
-    console.log(`Chat request from ${userIP}: ${message.substring(0, 50)}...`);
-
     try {
+      if (!process.env.AI_SERVICE_API_KEY) throw new Error('AI service not configured');
       // Call AI service
       const aiResponse = await axios.post(
         `${process.env.AI_SERVICE_URL || 'http://localhost:8000'}/chat`,
@@ -59,7 +57,7 @@ router.post('/chat', chatbotLimiter, chatValidation, async (req, res) => {
           timeout: 8000, // Reduced to 8 second timeout for faster response
           headers: {
             'Content-Type': 'application/json',
-            'X-API-Key': process.env.AI_SERVICE_API_KEY || 'dev-key'
+            'X-API-Key': process.env.AI_SERVICE_API_KEY
           }
         }
       );

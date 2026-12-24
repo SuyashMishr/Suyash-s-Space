@@ -1,0 +1,162 @@
+{
+  "technical": {
+    "frontend": [
+      {
+        "name": "React.js",
+        "level": "expert"
+      },
+      {
+        "name": "JavaScript",
+        "level": "expert"
+      },
+      {
+        "name": "TypeScript",
+        "level": "advanced"
+      },
+      {
+        "name": "HTML5",
+        "level": "expert"
+      },
+      {
+        "name": "CSS3",
+        "level": "expert"
+      },
+      {
+        "name": "Tailwind CSS",
+        "level": "advanced"
+      },
+      {
+        "name": "Next.js",
+        "level": "advanced"
+      }
+    ],
+    "backend": [
+      {
+        "name": "Node.js",
+        "level": "expert"
+      },
+      {
+        "name": "Express.js",
+        "level": "expert"
+      },
+      {
+        "name": "Python",
+        "level": "expert"
+      },
+      {
+        "name": "Django",
+        "level": "advanced"
+      },
+      {
+        "name": "FastAPI",
+        "level": "advanced"
+      },
+      {
+        "name": "RESTful APIs",
+        "level": "expert"
+      },
+      {
+        "name": "GraphQL",
+        "level": "intermediate"
+      }
+    ],
+    "database": [
+      {
+        "name": "MongoDB",
+        "level": "expert"
+      },
+      {
+        "name": "MySQL",
+        "level": "intermediate"
+      }
+    ],
+    "ai_ml": [
+      {
+        "name": "Machine Learning",
+        "level": "intermediate"
+      },
+      {
+        "name": "Deep Learning",
+        "level": "intermediate"
+      },
+      {
+        "name": "TensorFlow",
+        "level": "intermediate"
+      },
+      {
+        "name": "PyTorch",
+        "level": "intermediate"
+      },
+      {
+        "name": "Scikit-learn",
+        "level": "advanced"
+      },
+      {
+        "name": "Pandas",
+        "level": "expert"
+      },
+      {
+        "name": "NumPy",
+        "level": "expert"
+      },
+      {
+        "name": "Hugging Face Transformers",
+        "level": "intermediate"
+      }
+    ],
+    "cloud_devops": [
+      {
+        "name": "Docker",
+        "level": "advanced"
+      },
+      {
+        "name": "Kubernetes",
+        "level": "intermediate"
+      },
+      {
+        "name": "Google Cloud Platform",
+        "level": "intermediate"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Git",
+        "level": "intermediate"
+      },
+      {
+        "name": "GitHub",
+        "level": "intermediate"
+      },
+      {
+        "name": "VS Code",
+        "level": "expert"
+      },
+      {
+        "name": "Postman",
+        "level": "advanced"
+      }
+    ]
+  },
+  "soft": [
+    "Problem Solving",
+    "Team Leadership",
+    "Communication",
+    "Project Management",
+    "Agile Methodologies",
+    "Code Review",
+    "Mentoring",
+    "Technical Writing",
+    "Presentation Skills",
+    "Cross-functional Collaboration"
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "proficiency": "native"
+    },
+    {
+      "language": "Hindi",
+      "proficiency": "native"
+    }
+  ]
+}

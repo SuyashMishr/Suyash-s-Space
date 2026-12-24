@@ -127,7 +127,7 @@ portfolio-website/
 │   ├── services/           # AI service modules
 │   ├── app.py             # FastAPI application
 │   └── Dockerfile         # AI service container
-├── data/                   # Portfolio data files
+├── backend/data/           # Public seed data and offline snapshot
 ├── docker-compose.yml      # Multi-container setup
 └── setup.sh               # Automated setup script
 ```
@@ -244,7 +244,7 @@ npm run docker:down    # Stop containers
 1. **Frontend Components** - Add to `frontend/src/components/`
 2. **API Routes** - Add to `backend/routes/`
 3. **Database Models** - Add to `backend/models/`
-4. **AI Context** - Update data files in `data/`
+4. **AI Context** - Update seed files in `backend/data/` before first deployment. The frontend copies them at build time.
 
 ## 🚨 Security Considerations
 

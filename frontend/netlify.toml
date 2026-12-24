@@ -10,10 +10,8 @@
 
 [build.environment]
   # Node.js version
-  NODE_VERSION = "18"
+  NODE_VERSION = "22"
   
-  # NPM version
-  NPM_VERSION = "9"
 
 # Redirect rules for SPA (Single Page Application)
 [[redirects]]
@@ -42,24 +40,3 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
-
-# Environment-specific redirects (for API calls during development)
-[[redirects]]
-  from = "/api/*"
-  to = "https://your-backend-url.herokuapp.com/api/:splat"
-  status = 200
-  force = false
-  condition = "Country=US,CA,GB"  # Optional: restrict by country
-
-# Form handling (if you have contact forms)
-[[redirects]]
-  from = "/contact"
-  to = "/contact-success"
-  status = 200
-  condition = "Role=admin"
-
-# 404 page
-[[redirects]]
-  from = "/404"
-  to = "/404.html"
-  status = 404

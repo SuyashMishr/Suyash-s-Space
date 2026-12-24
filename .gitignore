@@ -129,3 +129,10 @@ ai-service/cache/
 
 # Backup files
 *.old
+
+.env.*
+!.env.example
+backend/uploads/
+backend/nohup.out
+frontend/public/data/
+frontend/public/resume.pdf

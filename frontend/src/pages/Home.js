@@ -1,70 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import { usePortfolio, apiUrl, projectSlug } from '../Portfolio';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, MessageCircle, Code, Brain, Users, Award } from 'lucide-react';
+import { ArrowRight, Download, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import ChatBot from '../components/ChatBot/ChatBot';
 
 const Home = () => {
-  const [generalInfo, setGeneralInfo] = useState(null);
-  const [profileData, setProfileData] = useState(null);
+  const { general: generalInfo, projects, profilePhoto } = usePortfolio();
   const [showChatBot, setShowChatBot] = useState(false);
-
-  useEffect(() => {
-    // Load general info from data file
-    fetch('/data/general_info.json')
-      .then(response => response.json())
-      .then(data => setGeneralInfo(data))
-      .catch(error => console.error('Error loading general info:', error));
-
-    // Load profile data from backend (includes profile photo)
-    const timestamp = new Date().getTime();
-    fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:4000'}/api/profile?t=${timestamp}`)
-      .then(response => response.json())
-      .then(data => {
-        console.log('Profile data loaded:', data);
-        setProfileData(data);
-      })
-      .catch(error => console.error('Error loading profile data:', error));
-  }, []);
-
-  const features = [
-    {
-      icon: Code,
-      title: 'Full-Stack Development',
-      description: 'Expert in MERN stack with 2+ years of experience building scalable applications'
-    },
-    {
-      icon: Brain,
-      title: 'AI/ML Integration',
-      description: 'Specialized in integrating AI and machine learning solutions into web applications'
-    },
-    {
-      icon: Users,
-      title: 'Team Leadership',
-      description: 'Experienced in leading development teams and mentoring junior developers'
-    },
-    {
-      icon: Award,
-      title: 'Proven Results',
-      description: 'Finalist in major hackathons and delivered 20+ successful projects'
-    }
-  ];
-
-  if (!generalInfo) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center space-y-4">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-          <p className="text-gray-600 dark:text-gray-400">Loading portfolio...</p>
-        </div>
-      </div>
-    );
-  }
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-20 lg:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 lg:py-20">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-1/2 -right-1/2 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-float"></div>
@@ -86,7 +35,7 @@ const Home = () => {
                   className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-blue-100 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/20 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-sm"
                 >
                   <span className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></span>
-                  Available for opportunities
+                  {generalInfo.availability}
                   <div className="ml-2 w-1 h-1 bg-blue-400 rounded-full animate-ping"></div>
                 </motion.span>
               </div>
@@ -134,7 +83,7 @@ const Home = () => {
                     className="inline-flex items-center px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-400 dark:hover:border-gray-500 font-medium rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <Download className="mr-2 h-5 w-5" />
-                    Download Resume
+                    View résumé
                   </Link>
                 </motion.div>
               </div>
@@ -153,41 +102,20 @@ const Home = () => {
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     transition={{ duration: 0.3 }}
                   >
-                    {profileData?.profilePhoto ? (
-                      <img 
-                        src={`${process.env.REACT_APP_API_URL || 'http://localhost:4000'}${profileData.profilePhoto}?t=${Date.now()}`}
-                        alt={profileData.name || generalInfo?.name || 'Profile'}
-                        className="w-full h-full object-cover rounded-full"
-                        crossOrigin="anonymous"
-                        onLoad={() => console.log('Profile image loaded successfully')}
-                        onError={(e) => {
-                          console.log('Profile image failed to load:', e.target.src);
-                          // Fallback to initials if image fails to load
-                          e.target.style.display = 'none';
-                          if (e.target.nextSibling) {
-                            e.target.nextSibling.style.display = 'flex';
-                          }
-                        }}
-                        style={{ display: 'block' }}
-                      />
-                    ) : null}
-                    <div 
-                      className="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold"
-                      style={{ display: profileData?.profilePhoto ? 'none' : 'flex' }}
-                    >
-                      {profileData?.name ? profileData.name.split(' ').map(n => n[0]).join('') : 'SM'}
-                    </div>
+                    {profilePhoto && !photoFailed ? (
+                      <img src={apiUrl + profilePhoto} alt={generalInfo.name} className="w-full h-full object-cover" onError={() => setPhotoFailed(true)} />
+                    ) : 'SM'}
                     <div className="absolute inset-0 bg-gradient-to-br from-blue-300/30 to-purple-300/30 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </motion.div>
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    {profileData?.name || generalInfo?.name}
+                    {generalInfo.name}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">
-                    {profileData?.position || generalInfo?.location}
+                    {generalInfo.location}
                   </p>
                   <div className="flex justify-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
-                    <span className="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">
-                      {profileData?.email || generalInfo?.email}
+                    <span className="break-all bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">
+                      {generalInfo.email}
                     </span>
                   </div>
                 </div>
@@ -214,49 +142,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              What I Bring to the Table
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Combining technical expertise with leadership skills to deliver exceptional results
-            </p>
-          </motion.div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="text-center p-6 rounded-xl bg-gray-50 dark:bg-gray-800 hover:shadow-lg transition-shadow"
-                >
-                  <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <Icon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">
-                    {feature.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4 mb-8">
+          <h2 className="text-3xl font-bold dark:text-white">Selected work</h2>
+          <Link to="/projects" className="text-blue-700 dark:text-blue-300 font-medium">All projects →</Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {projects.filter(project => project.featured).slice(0, 3).map(project => (
+            <Link key={project.title} to={'/projects/' + encodeURIComponent(projectSlug(project.title))}
+              className="group flex flex-col gap-4 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-500 dark:hover:border-blue-400">
+              <span className="text-sm font-medium text-blue-700 dark:text-blue-300">{project.technologies.slice(0, 3).join(' · ')}</span>
+              <h3 className="text-xl font-semibold dark:text-white">{project.title}</h3>
+              <p className="text-gray-600 dark:text-gray-300 flex-1">{project.description}</p>
+              <span className="flex items-center gap-2 font-medium text-blue-700 dark:text-blue-300">
+                View project <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 

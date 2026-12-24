@@ -9,6 +9,7 @@ const User = require('../models/User');
 const ContactMessage = require('../models/ContactMessage');
 const nodemailer = require('nodemailer');
 
+const { Portfolio } = require('./portfolio');
 const router = express.Router();
 
 // Multer configuration for file uploads
@@ -39,7 +40,7 @@ const storage = multer.diskStorage({
 const fileFilter = (req, file, cb) => {
   if (file.fieldname === 'profilePhoto') {
     // Accept image files only
-    if (file.mimetype.startsWith('image/')) {
+    if (['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype) && ['.jpg', '.jpeg', '.png', '.webp'].includes(path.extname(file.originalname).toLowerCase())) {
       cb(null, true);
     } else {
       cb(new Error('Only image files are allowed for profile photo'), false);
@@ -637,57 +638,6 @@ async function sendEmailReply({ recipientEmail, recipientName, originalSubject, 
       from: `"Suyash Mishra - Portfolio" <${process.env.EMAIL_USER}>`,
       to: recipientEmail,
       subject: `Re: ${originalSubject || 'Your message from my portfolio'}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px 10px 0 0;">
-            <h1 style="color: white; margin: 0; text-align: center;">Suyash Mishra</h1>
-            <p style="color: rgba(255,255,255,0.9); margin: 5px 0 0 0; text-align: center;">Full Stack Developer</p>
-          </div>
-          
-          <div style="background: white; padding: 30px; border: 1px solid #e1e5e9; border-top: none;">
-            <p style="color: #333; font-size: 16px; margin: 0 0 20px 0;">
-              Hi ${recipientName},
-            </p>
-            
-            <p style="color: #333; font-size: 16px; line-height: 1.6;">
-              Thank you for reaching out through my portfolio contact form. I appreciate your message!
-            </p>
-            
-            <div style="background: #f8f9fa; border-left: 4px solid #667eea; padding: 20px; margin: 25px 0;">
-              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0;">
-                ${replyMessage.replace(/\n/g, '<br>')}
-              </p>
-            </div>
-            
-            <div style="background: #f1f3f4; padding: 15px; border-radius: 5px; margin-top: 25px;">
-              <h4 style="color: #495057; margin: 0 0 10px 0; font-size: 14px;">Your Original Message:</h4>
-              <p style="color: #6c757d; font-size: 13px; line-height: 1.5; margin: 0;">
-                "${originalMessage.substring(0, 200)}${originalMessage.length > 200 ? '...' : ''}"
-              </p>
-            </div>
-            
-            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e1e5e9;">
-              <p style="color: #666; font-size: 14px; margin: 0;">
-                Best regards,<br>
-                <strong>Suyash Mishra</strong><br>
-                Full Stack Developer
-              </p>
-              
-              <div style="margin-top: 15px;">
-                <a href="https://github.com/SuyashMishr" style="color: #667eea; text-decoration: none; margin-right: 15px;">GitHub</a>
-                <a href="https://www.linkedin.com/in/suyash-mishra-b8667a253/" style="color: #667eea; text-decoration: none; margin-right: 15px;">LinkedIn</a>
-                <a href="mailto:suyashmishraa983@gmail.com" style="color: #667eea; text-decoration: none;">Email</a>
-              </div>
-            </div>
-          </div>
-          
-          <div style="background: #f8f9fa; padding: 15px; text-align: center; border-radius: 0 0 10px 10px;">
-            <p style="color: #6c757d; font-size: 12px; margin: 0;">
-              This email was sent in response to your portfolio contact form submission.
-            </p>
-          </div>
-        </div>
-      `,
       text: `
 Hi ${recipientName},
 
@@ -805,14 +755,6 @@ router.put('/profile', upload.fields([
       // Set new resume path (relative to backend root)
       updateData.resume = `/uploads/resume/${resume.filename}`;
 
-      // Also copy to frontend public folder for direct access
-      const frontendResumePath = path.join(__dirname, '../../frontend/public/resume.pdf');
-      const backendResumePath = path.join(__dirname, '../uploads/resume', resume.filename);
-      
-      if (fs.existsSync(backendResumePath)) {
-        fs.copyFileSync(backendResumePath, frontendResumePath);
-        console.log('Resume copied to frontend public folder');
-      }
     }
 
     // Update user in database
@@ -821,6 +763,15 @@ router.put('/profile', upload.fields([
       updateData,
       { new: true, runValidators: true }
     ).select('-password');
+
+    const publicFields = { name, title: position, summary: bio, location, website };
+    const fields = {};
+    for (const [key, value] of Object.entries(publicFields)) {
+      if (value?.trim()) fields['general.' + key] = value.trim();
+    }
+    if (Object.keys(fields).length) {
+      await Portfolio.updateOne({ _id: 'public' }, { $set: fields });
+    }
 
     res.json({
       message: 'Profile updated successfully',

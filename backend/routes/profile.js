@@ -6,7 +6,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   try {
     // Find the admin user (assuming there's only one admin for a portfolio site)
-    const user = await User.findOne({ role: 'admin' }).select('-password');
+    const user = await User.findOne({ role: 'admin', isActive: true }).select('-password');
     
     if (!user) {
       return res.status(404).json({ message: 'Profile not found' });
@@ -15,7 +15,6 @@ router.get('/', async (req, res) => {
     // Return public profile data
     res.json({
       name: user.fullName || user.username,
-      email: user.email,
       bio: user.bio || '',
       position: user.position || '',
       location: user.location || '',

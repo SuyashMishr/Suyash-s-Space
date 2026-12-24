@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Bot, User, Minimize2, Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
+import { apiUrl } from '../../Portfolio';
 import toast from 'react-hot-toast';
 
 const ChatBot = ({ onClose }) => {
@@ -60,7 +61,6 @@ const ChatBot = ({ onClose }) => {
 
     try {
       // Use absolute URL to ensure it works
-      const apiUrl = process.env.REACT_APP_API_URL || 'https://suyash-s-space-1.onrender.com';
       const fullUrl = `${apiUrl}/api/chatbot/chat`;
       
       const response = await axios.post(fullUrl, {
@@ -74,7 +74,6 @@ const ChatBot = ({ onClose }) => {
         timeout: 10000  // Reduced to 10 second timeout
       });
 
-      console.log('Chat response:', response.data);
 
       if (response.data.success) {
         const botMessage = {
@@ -92,40 +91,17 @@ const ChatBot = ({ onClose }) => {
         throw new Error(response.data.message || 'Failed to get response');
       }
     } catch (error) {
-      let errorType = 'Network';
-      let errorDetails = '';
-      
-      if (error.response) {
-        // Server responded with error status
-        errorType = `${error.response.status}`;
-        errorDetails = error.response.data?.message || error.response.statusText;
-      } else if (error.request) {
-        // Request was made but no response received
-        errorType = 'No Response';
-        errorDetails = 'Server did not respond';
-      } else {
-        // Something else happened
-        errorType = 'Request Failed';
-        errorDetails = error.message;
-      }
-      
-      // Log detailed error information for debugging (not shown to users)
-      console.error('Chatbot request failed:', {
-        type: errorType,
-        details: errorDetails
-      });
-
       const errorMessage = {
         id: Date.now() + 2,
         type: 'bot',
-        content: `I'm sorry, I'm having trouble connecting right now. Please try again later or contact Suyash directly. (Error: ${errorType})`,
+        content: `I'm sorry, I'm having trouble connecting right now. Please try again later or contact Suyash directly.`,
         timestamp: new Date(),
         isError: true
       };
 
       // Remove typing indicator and add error message
       setMessages(prev => prev.filter(msg => !msg.isTyping).concat([errorMessage]));
-      toast.error(`Failed to send message: ${errorType}`);
+      toast.error('Message could not be sent.');
     } finally {
       setIsLoading(false);
     }
@@ -242,11 +218,6 @@ const ChatBot = ({ onClose }) => {
                               <p className="text-xs opacity-70 mt-1">
                                 {formatTime(message.timestamp)}
                               </p>
-                              {message.confidence && (
-                                <p className="text-xs opacity-70">
-                                  Confidence: {Math.round(message.confidence * 100)}%
-                                </p>
-                              )}
                             </>
                           )}
                         </div>

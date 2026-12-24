@@ -54,7 +54,9 @@ class ChatResponse(BaseModel):
 def load_portfolio_data():
     """Load portfolio data from JSON files"""
     data = {}
-    data_dir = "../data"
+    data_dir = os.path.join(os.path.dirname(__file__), "..", "backend", "data")
+    if not os.path.isdir(data_dir):
+        data_dir = os.path.join(os.path.dirname(__file__), "data")
 
     try:
         # Load general info
@@ -105,7 +107,7 @@ RESPONSE_TEMPLATES = {
         "You can find detailed information about his projects in the Projects section of this website."
     ],
     "experience": [
-        f"Suyash is currently pursuing {PORTFOLIO_DATA['general'].get('education', {}).get('degree', 'his degree')} and has hands-on experience in software development.",
+        f"Suyash is studied {PORTFOLIO_DATA['general'].get('education', {}).get('degree', 'his degree')} and has hands-on experience in software development.",
         "He has practical experience in full-stack development, team leadership, and has been recognized in various hackathons.",
         "His experience includes both academic projects and real-world applications in web development and AI."
     ],
@@ -169,7 +171,7 @@ def generate_response(message: str) -> tuple[str, float, List[str]]:
         # Get specific experience info
         if PORTFOLIO_DATA.get('experience') and len(PORTFOLIO_DATA['experience']) > 0:
             exp = PORTFOLIO_DATA['experience'][0]
-            response = f"Suyash has experience as {exp.get('position', 'a developer')} at {exp.get('company', 'various organizations')}. {exp.get('description', 'He has worked on various projects and gained valuable experience.')[:100]}... Check the Resume section for complete details."
+            response = f"Suyash has experience as {exp.get('position', 'a developer')} at {exp.get('company', 'various organizations')}. {exp.get('description', 'He has worked on various projects and gained valuable experience.')} Check the Resume section for complete details."
         else:
             response = random.choice(RESPONSE_TEMPLATES["experience"])
         confidence = 0.9
@@ -243,8 +245,8 @@ async def chat(
 ):
     """Main chat endpoint"""
     # Validate API key
-    expected_key = os.getenv("AI_SERVICE_API_KEY", "dev-key")
-    if x_api_key != expected_key:
+    expected_key = os.getenv("AI_SERVICE_API_KEY")
+    if not expected_key or x_api_key != expected_key:
         raise HTTPException(status_code=401, detail="Invalid API key")
     
     try:

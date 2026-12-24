@@ -77,6 +77,7 @@ cd ..
 print_status "Creating environment files..."
 
 # Create backend .env file
+portfolio_ai_key=$(openssl rand -hex 32)
 cat > backend/.env << EOF
 # Database Configuration
 MONGODB_URI=mongodb://localhost:27017/portfolio
@@ -91,13 +92,13 @@ JWT_REFRESH_EXPIRES_IN=7d
 ADMIN_REGISTRATION_KEY=$(openssl rand -base64 16)
 
 # Server Configuration
-PORT=5000
+PORT=4000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:3000
 
 # AI Service Configuration
 AI_SERVICE_URL=http://localhost:8000
-AI_SERVICE_API_KEY=dev-key-$(openssl rand -base64 8)
+AI_SERVICE_API_KEY=$portfolio_ai_key
 
 # Security
 HELMET_CSP_ENABLED=true
@@ -110,7 +111,7 @@ EOF
 # Create frontend .env file
 cat > frontend/.env << EOF
 # API Configuration
-REACT_APP_API_URL=http://localhost:5000/api
+REACT_APP_API_URL=http://localhost:4000
 
 # Environment
 REACT_APP_ENV=development
@@ -133,22 +134,13 @@ MAX_LENGTH=512
 TEMPERATURE=0.7
 
 # API Security
-AI_SERVICE_API_KEY=dev-key-$(openssl rand -base64 8)
+AI_SERVICE_API_KEY=$portfolio_ai_key
 
 # Logging
 LOG_LEVEL=info
 EOF
 
 print_status "Environment files created successfully!"
-
-# Create data directory with sample data if it doesn't exist
-if [ ! -d "frontend/public/data" ]; then
-    print_status "Creating data directory..."
-    mkdir -p frontend/public/data
-    
-    # Copy data files to public directory for frontend access
-    cp data/*.json frontend/public/data/
-fi
 
 # Create logs directory
 mkdir -p logs
@@ -176,7 +168,7 @@ print_info "🚀 TO START THE APPLICATION:"
 echo "   1. Start MongoDB service"
 echo "   2. Run: npm run dev (starts all services)"
 echo "   3. Frontend: http://localhost:3000"
-echo "   4. Backend API: http://localhost:5000"
+echo "   4. Backend API: http://localhost:4000"
 echo "   5. AI Service: http://localhost:8000"
 echo ""
 print_info "🤖 AI FEATURES:"

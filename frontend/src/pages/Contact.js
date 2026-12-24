@@ -1,17 +1,19 @@
+import { usePortfolio, apiUrl } from '../Portfolio';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle } from 'lucide-react';
+import { Mail, MapPin, Send, Github, Linkedin, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 
 // Configure axios for the contact form
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:4000',
+  baseURL: apiUrl,
   withCredentials: true,
-  timeout: 10000
+  timeout: 15000
 });
 
 const Contact = () => {
+  const { general } = usePortfolio();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -44,7 +46,7 @@ const Contact = () => {
       }
     } catch (error) {
       console.error('Contact form error:', error);
-      toast.error('Failed to send message. Please try again.');
+      toast.error('Could not send your message. Try again or email me directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -54,19 +56,13 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'suyashmishraa983@gmail.com',
-      href: 'mailto:suyashmishraa983@gmail.com'
-    },
-    {
-      icon: Phone,
-      label: 'Phone',
-      value: '+91 8957458327',
-      href: 'tel:+918957458327'
+      value: general.email,
+      href: 'mailto:' + general.email
     },
     {
       icon: MapPin,
       label: 'Location',
-      value: 'MMMUT, Gorakhpur',
+      value: general.location,
       href: null
     }
   ];
@@ -75,13 +71,13 @@ const Contact = () => {
     {
       icon: Github,
       label: 'GitHub',
-      href: 'https://github.com/SuyashMishr',
+      href: general.github,
       color: 'hover:text-gray-900 dark:hover:text-white'
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/suyash-mishra-b8667a253/',
+      href: general.linkedin,
       color: 'hover:text-blue-600'
     }
   ];
@@ -318,7 +314,7 @@ const Contact = () => {
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     Or reach out directly via{' '}
                     <a
-                      href="mailto:suyashmishraa983@gmail.com"
+                      href={'mailto:' + general.email}
                       className="text-blue-600 dark:text-blue-400 hover:underline"
                     >
                       email

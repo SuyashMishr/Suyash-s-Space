@@ -7,6 +7,9 @@ const router = express.Router();
 
 // Validation rules
 const projectValidation = [
+  ...['links.github', 'links.demo', 'links.live'].map(field =>
+    body(field).optional({ checkFalsy: true }).isURL({ protocols: ['https'], require_protocol: true })
+  ),
   body('title')
     .isLength({ min: 1, max: 100 })
     .withMessage('Title must be between 1 and 100 characters'),
@@ -39,6 +42,7 @@ router.get('/', optionalAuth, async (req, res) => {
 
     // Build query
     const query = { status };
+    if (req.user?.role !== 'admin') Object.assign(query, { visibility: 'public', confidential: false });
     
     if (category) {
       query.category = category;
@@ -68,7 +72,9 @@ router.get('/', optionalAuth, async (req, res) => {
     const total = await Project.countDocuments(query);
 
     // Filter confidential data for non-admin users
-    const filteredProjects = projects.map(project => {
+    const filteredProjects = projects.filter(project =>
+      req.user?.role === 'admin' || (project.visibility === 'public' && !project.confidential)
+    ).map(project => {
       if (!req.user || req.user.role !== 'admin') {
         return project.getPublicData();
       }
@@ -100,7 +106,9 @@ router.get('/featured', optionalAuth, async (req, res) => {
   try {
     const projects = await Project.getFeatured();
     
-    const filteredProjects = projects.map(project => {
+    const filteredProjects = projects.filter(project =>
+      req.user?.role === 'admin' || (project.visibility === 'public' && !project.confidential)
+    ).map(project => {
       if (!req.user || req.user.role !== 'admin') {
         return project.getPublicData();
       }
@@ -127,7 +135,9 @@ router.get('/category/:category', optionalAuth, async (req, res) => {
     const { category } = req.params;
     const projects = await Project.getByCategory(category);
     
-    const filteredProjects = projects.map(project => {
+    const filteredProjects = projects.filter(project =>
+      req.user?.role === 'admin' || (project.visibility === 'public' && !project.confidential)
+    ).map(project => {
       if (!req.user || req.user.role !== 'admin') {
         return project.getPublicData();
       }
@@ -152,7 +162,10 @@ router.get('/category/:category', optionalAuth, async (req, res) => {
 // Get single project
 router.get('/:id', optionalAuth, async (req, res) => {
   try {
-    const project = await Project.findById(req.params.id);
+    const project = await Project.findOne({
+      _id: req.params.id,
+      ...(req.user?.role === 'admin' ? {} : { visibility: 'public', confidential: false })
+    });
     
     if (!project) {
       return res.status(404).json({ 

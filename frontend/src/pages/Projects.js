@@ -1,28 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import { usePortfolio, projectSlug } from '../Portfolio';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, Filter, Search, Star, Clock, CheckCircle, AlertCircle, ArrowRight } from 'lucide-react';
 
 const Projects = () => {
-  const [projects, setProjects] = useState([]);
-  const [filteredProjects, setFilteredProjects] = useState([]);
+  const { projects } = usePortfolio();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
 
-  useEffect(() => {
-    // Load projects data
-    fetch('/data/projects.json')
-      .then(response => response.json())
-      .then(data => {
-        setProjects(data);
-        setFilteredProjects(data);
-      })
-      .catch(error => console.error('Error loading projects:', error));
-  }, []);
-
-  useEffect(() => {
-    // Filter projects based on search term, category, and status
+  const filteredProjects = React.useMemo(() => {
     let filtered = projects;
 
     if (searchTerm) {
@@ -46,7 +34,7 @@ const Projects = () => {
       filtered = filtered.filter(project => project.status === selectedStatus);
     }
 
-    setFilteredProjects(filtered);
+    return filtered;
   }, [projects, searchTerm, selectedCategory, selectedStatus]);
 
   const categories = ['all', ...new Set(projects.map(project => project.category))];
@@ -74,14 +62,6 @@ const Projects = () => {
     }
   };
 
-  if (projects.length === 0) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -96,7 +76,7 @@ const Projects = () => {
             My Projects
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            A showcase of my work in full-stack development, AI/ML, and innovative solutions
+            Explore the tools I’ve built for education, file sharing and conversational AI.
           </p>
         </motion.div>
 
@@ -114,7 +94,8 @@ const Projects = () => {
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                   <input
-                    type="text"
+                    type="search"
+                    aria-label="Search projects"
                     placeholder="Search projects, technologies, or tags..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -127,6 +108,7 @@ const Projects = () => {
               <div className="flex items-center space-x-2">
                 <Filter className="w-5 h-5 text-gray-400" />
                 <select
+                  aria-label="Category"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   className="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -142,13 +124,14 @@ const Projects = () => {
               {/* Status Filter */}
               <div>
                 <select
+                  aria-label="Status"
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
                   className="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   {statuses.map(status => (
                     <option key={status} value={status}>
-                      {status === 'all' ? 'All Status' : status.charAt(0).toUpperCase() + status.slice(1).replace('-', ' ')}
+                      {status === 'all' ? 'All statuses' : status.charAt(0).toUpperCase() + status.slice(1).replace('-', ' ')}
                     </option>
                   ))}
                 </select>
@@ -230,7 +213,7 @@ const Projects = () => {
                     whileTap={{ scale: 0.98 }}
                   >
                     <Link
-                      to={`/projects/${encodeURIComponent(project.title.toLowerCase().replace(/\s+/g, '-'))}`}
+                      to={`/projects/${encodeURIComponent(projectSlug(project.title))}`}
                       className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-center py-3 px-4 rounded-xl transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl flex items-center justify-center group"
                     >
                       View Details
@@ -285,8 +268,13 @@ const Projects = () => {
               No projects found
             </h3>
             <p className="text-gray-600 dark:text-gray-400">
-              Try adjusting your search criteria or filters
+              Try a different search or clear the filters.
             </p>
+            <button className="mt-4 text-blue-700 dark:text-blue-300 underline" onClick={() => {
+              setSearchTerm('');
+              setSelectedCategory('all');
+              setSelectedStatus('all');
+            }}>Clear filters</button>
           </motion.div>
         )}
       </div>

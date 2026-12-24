@@ -397,3 +397,21 @@ input:focus, textarea:focus, select:focus {
     color: black !important;
   }
 }
+
+:focus-visible { outline: 3px solid #0284c7; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  nav, footer, button, .resume > :first-child { display: none !important; }
+  .resume, .resume * {
+    color: black !important;
+    background: white !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .resume h3, .resume h4 { break-after: avoid; }
+  .resume li, .resume p { break-inside: avoid; }
+}

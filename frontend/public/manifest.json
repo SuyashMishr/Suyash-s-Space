@@ -1,6 +1,6 @@
 {
   "short_name": "Portfolio",
-  "name": "Suyash Mishra - Confidential Portfolio",
+  "name": "Suyash Mishra - Portfolio",
   "icons": [
     {
       "src": "favicon.ico",
@@ -12,5 +12,5 @@
   "display": "standalone",
   "theme_color": "#000000",
   "background_color": "#ffffff",
-  "description": "Confidential portfolio website - Authorized access only"
+  "description": "AI and full-stack development projects"
 }

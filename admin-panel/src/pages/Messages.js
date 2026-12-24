@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Mail,
   Search,
-  Filter,
   Eye,
   Reply,
   Trash2,
@@ -18,9 +17,10 @@ import {
   Send
 } from 'lucide-react';
 
+const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:4000';
+
 const Messages = () => {
   const [messages, setMessages] = useState([]);
-  const [filteredMessages, setFilteredMessages] = useState([]);
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState('all');
@@ -32,15 +32,11 @@ const Messages = () => {
     fetchMessages();
   }, []);
 
-  useEffect(() => {
-    filterMessages();
-  }, [messages, searchTerm, filter]);
-
   const fetchMessages = async () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('admin-token');
-      const response = await fetch('http://localhost:4000/api/admin/contact-messages', {
+      const response = await fetch(`${apiUrl}/api/admin/contact-messages`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
@@ -58,7 +54,7 @@ const Messages = () => {
     }
   };
 
-  const filterMessages = () => {
+  const filteredMessages = React.useMemo(() => {
     let filtered = messages;
 
     // Search filter
@@ -76,13 +72,13 @@ const Messages = () => {
       filtered = filtered.filter(msg => msg.status === filter);
     }
 
-    setFilteredMessages(filtered);
-  };
+    return filtered;
+  }, [messages, searchTerm, filter]);
 
   const updateMessageStatus = async (messageId, status) => {
     try {
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`http://localhost:4000/api/admin/contact-messages/${messageId}`, {
+      const response = await fetch(`${apiUrl}/api/admin/contact-messages/${messageId}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -106,7 +102,7 @@ const Messages = () => {
 
     try {
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`http://localhost:4000/api/admin/contact-messages/${messageId}`, {
+      const response = await fetch(`${apiUrl}/api/admin/contact-messages/${messageId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -127,7 +123,7 @@ const Messages = () => {
 
     try {
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`http://localhost:4000/api/admin/contact-messages/${selectedMessage._id}/reply`, {
+      const response = await fetch(`${apiUrl}/api/admin/contact-messages/${selectedMessage._id}/reply`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

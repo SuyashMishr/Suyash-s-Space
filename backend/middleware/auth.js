@@ -13,7 +13,7 @@ const verifyToken = async (req, res, next) => {
       });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'], issuer: 'portfolio-backend', audience: 'portfolio-frontend' });
     const user = await User.findById(decoded.userId).select('-password');
     
     if (!user) {
@@ -102,7 +102,7 @@ const generateRefreshToken = (userId) => {
 // Verify refresh token
 const verifyRefreshToken = (token) => {
   try {
-    const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET, { algorithms: ['HS256'], issuer: 'portfolio-backend', audience: 'portfolio-frontend' });
     if (decoded.type !== 'refresh') {
       throw new Error('Invalid token type');
     }
@@ -118,7 +118,7 @@ const optionalAuth = async (req, res, next) => {
     const token = req.header('Authorization')?.replace('Bearer ', '');
     
     if (token) {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'], issuer: 'portfolio-backend', audience: 'portfolio-frontend' });
       const user = await User.findById(decoded.userId).select('-password');
       
       if (user && user.isActive && !user.isLocked) {

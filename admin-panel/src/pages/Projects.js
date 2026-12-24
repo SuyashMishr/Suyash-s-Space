@@ -6,26 +6,19 @@ import {
   Edit2,
   Trash2,
   Search,
-  Filter,
-  Eye,
   EyeOff,
-  Calendar,
   Globe,
   Github,
   Star,
-  TrendingUp,
   Image as ImageIcon,
-  Code,
   Save,
   X,
-  Upload,
-  Link,
-  Tag
 } from 'lucide-react';
+
+const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:4000';
 
 const Projects = () => {
   const [projects, setProjects] = useState([]);
-  const [filteredProjects, setFilteredProjects] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -42,8 +35,8 @@ const Projects = () => {
     liveUrl: '',
     imageUrl: '',
     featured: false,
-    confidential: false,
-    status: 'active',
+    confidential: true,
+    status: 'in-progress',
     category: '',
     startDate: '',
     endDate: '',
@@ -62,15 +55,11 @@ const Projects = () => {
     fetchProjects();
   }, []);
 
-  useEffect(() => {
-    filterProjects();
-  }, [projects, searchTerm, filterStatus]);
-
   const fetchProjects = async () => {
     try {
       setLoading(true);
       const token = localStorage.getItem('admin-token');
-      const response = await fetch('http://localhost:4000/api/admin/projects', {
+      const response = await fetch(`${apiUrl}/api/admin/projects`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
@@ -88,7 +77,7 @@ const Projects = () => {
     }
   };
 
-  const filterProjects = () => {
+  const filteredProjects = React.useMemo(() => {
     let filtered = projects;
 
     if (searchTerm) {
@@ -105,8 +94,8 @@ const Projects = () => {
       filtered = filtered.filter(project => project.status === filterStatus);
     }
 
-    setFilteredProjects(filtered);
-  };
+    return filtered;
+  }, [projects, searchTerm, filterStatus]);
 
   const handleInputChange = (field, value) => {
     if (field.includes('.')) {
@@ -141,8 +130,8 @@ const Projects = () => {
       liveUrl: '',
       imageUrl: '',
       featured: false,
-      confidential: false,
-      status: 'active',
+      confidential: true,
+      status: 'in-progress',
       category: '',
       startDate: '',
       endDate: '',
@@ -163,8 +152,8 @@ const Projects = () => {
     try {
       const token = localStorage.getItem('admin-token');
       const url = isEditing 
-        ? `http://localhost:4000/api/admin/projects/${selectedProject._id}`
-        : 'http://localhost:4000/api/admin/projects';
+        ? `${apiUrl}/api/projects/${selectedProject._id}`
+        : `${apiUrl}/api/projects`;
       
       const method = isEditing ? 'PUT' : 'POST';
 
@@ -174,7 +163,15 @@ const Projects = () => {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          visibility: formData.confidential ? 'private' : 'public',
+          links: { ...formData.links, github: formData.githubUrl, live: formData.liveUrl },
+          challenges: formData.challenges.split('\n').filter(Boolean),
+          solutions: formData.achievements.split('\n').filter(Boolean),
+          startDate: formData.startDate || null,
+          endDate: formData.endDate || null
+        }),
       });
 
       if (response.ok) {
@@ -199,6 +196,10 @@ const Projects = () => {
     setSelectedProject(project);
     setFormData({
       ...project,
+      githubUrl: project.links?.github || '',
+      liveUrl: project.links?.live || '',
+      challenges: project.challenges.join('\n'),
+      achievements: project.solutions.join('\n'),
       startDate: project.startDate ? new Date(project.startDate).toISOString().split('T')[0] : '',
       endDate: project.endDate ? new Date(project.endDate).toISOString().split('T')[0] : '',
       metrics: project.metrics || { performanceGain: '', userImpact: '', codeQuality: '' }
@@ -212,7 +213,7 @@ const Projects = () => {
 
     try {
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`http://localhost:4000/api/admin/projects/${projectId}`, {
+      const response = await fetch(`${apiUrl}/api/projects/${projectId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -232,13 +233,13 @@ const Projects = () => {
   const toggleFeatured = async (projectId, featured) => {
     try {
       const token = localStorage.getItem('admin-token');
-      const response = await fetch(`http://localhost:4000/api/admin/projects/${projectId}`, {
-        method: 'PATCH',
+      const response = await fetch(`${apiUrl}/api/projects/${projectId}`, {
+        method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ featured: !featured }),
+        body: JSON.stringify({ ...projects.find(p => p._id === projectId), featured: !featured }),
       });
 
       if (response.ok) {
@@ -318,9 +319,9 @@ const Projects = () => {
               className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="all">All Status</option>
-              <option value="active">Active</option>
+              <option value="in-progress">In progress</option>
               <option value="completed">Completed</option>
-              <option value="archived">Archived</option>
+              <option value="planned">Planned</option>
             </select>
           </div>
         </motion.div>
@@ -358,7 +359,7 @@ const Projects = () => {
                     {/* Status Badge */}
                     <div className="absolute top-2 left-2">
                       <span className={`px-2 py-1 text-xs rounded-full ${
-                        project.status === 'active' ? 'bg-green-100 text-green-800' :
+                        project.status === 'in-progress' ? 'bg-green-100 text-green-800' :
                         project.status === 'completed' ? 'bg-blue-100 text-blue-800' :
                         'bg-gray-100 text-gray-800'
                       }`}>
@@ -422,9 +423,9 @@ const Projects = () => {
 
                     {/* Links */}
                     <div className="flex gap-2 mb-4">
-                      {project.githubUrl && (
+                      {project.links?.github && (
                         <a
-                          href={project.githubUrl}
+                          href={project.links?.github}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center text-gray-600 hover:text-gray-900 text-sm"
@@ -432,9 +433,9 @@ const Projects = () => {
                           <Github className="w-4 h-4 mr-1" />
                         </a>
                       )}
-                      {project.liveUrl && (
+                      {project.links?.live && (
                         <a
-                          href={project.liveUrl}
+                          href={project.links?.live}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center text-gray-600 hover:text-gray-900 text-sm"
@@ -558,12 +559,11 @@ const Projects = () => {
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       >
                         <option value="">Select Category</option>
-                        <option value="web-development">Web Development</option>
-                        <option value="mobile-app">Mobile App</option>
-                        <option value="desktop-app">Desktop Application</option>
-                        <option value="api">API/Backend</option>
-                        <option value="data-science">Data Science</option>
-                        <option value="machine-learning">Machine Learning</option>
+                        <option value="web">Web Development</option>
+                        <option value="mobile">Mobile App</option>
+                        <option value="desktop">Desktop Application</option>
+                        <option value="data">Data Science</option>
+                        <option value="ai">Machine Learning</option>
                         <option value="other">Other</option>
                       </select>
                     </div>
@@ -656,9 +656,9 @@ const Projects = () => {
                           onChange={(e) => handleInputChange('status', e.target.value)}
                           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                         >
-                          <option value="active">Active</option>
+                          <option value="in-progress">In progress</option>
                           <option value="completed">Completed</option>
-                          <option value="archived">Archived</option>
+                          <option value="planned">Planned</option>
                         </select>
                       </div>
                     </div>
@@ -695,7 +695,7 @@ const Projects = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Key Achievements
+                      Solutions
                     </label>
                     <textarea
                       value={formData.achievements}
@@ -725,7 +725,7 @@ const Projects = () => {
                       onChange={(e) => handleInputChange('confidential', e.target.checked)}
                       className="mr-2"
                     />
-                    <span className="text-sm text-gray-700">Confidential</span>
+                    <span className="text-sm text-gray-700">Keep private</span>
                   </label>
                 </div>
 

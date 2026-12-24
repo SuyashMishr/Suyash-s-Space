@@ -1,36 +1,30 @@
 {
   "name": "Suyash Mishra",
-  "title": "AI Developer Engineer at InetligenAI",
-  "location": "MMMUT, Gorakhpur",
+  "title": "AI & Full-Stack Developer",
+  "location": "Gorakhpur, India",
   "email": "suyashmishraa983@gmail.com",
-  "phone": "+91 8957458327",
-  "website": "https://suyashmishra.netlify.app/",
+  "website": "https://suyashspace.netlify.app/",
   "linkedin": "https://www.linkedin.com/in/suyash-mishra-b8667a253/",
   "github": "https://github.com/SuyashMishr",
-  
-  "summary": "AI Developer Engineer at InetligenAI, building intelligent, production-ready applications that combine modern full-stack development with applied machine learning. Experienced in designing end-to-end systems, from data and backend services to polished user experiences.",
-  
+  "summary": "I build tools that help teachers prepare lessons and assessments. My work spans Python and language models, React interfaces, and APIs that connect the two.",
   "specializations": [
     "Full-Stack Web Development",
     "AI/ML Integration",
     "Team Leadership",
     "Performance Optimization"
   ],
-  
   "industries": [
     "Technology",
     "Healthcare",
     "Education",
     "Startups"
   ],
-  
   "achievements": [
-    "Finalist in Serve-Smart Hackathon, IIT BHU (2024-25) from 1200+ entries.",
-    "Solved 100+ DSA problems, building problem solving skills.",
-    "Achieved Code Chef rating of 1417, showcasing problem-solving skills and a strong foundation in Data Structures.",
-    "Qualified for NTSE Stage-II (National Talent Search Examination), conducted by NCERT – 2019."
+    "Finalist at IIT BHU’s Serve-Smart Hackathon (2024–25), selected from over 1,200 entries.",
+    "Solved over 100 data structures and algorithms problems.",
+    "Reached a CodeChef rating of 1417.",
+    "Qualified for Stage II of the National Talent Search Examination (2019)."
   ],
-  
   "interests": [
     "Artificial Intelligence",
     "Open Source Development",
@@ -39,13 +33,11 @@
     "Continuous Learning",
     "Problem Solving"
   ],
-  
   "availability": "Open to new opportunities",
   "work_preference": "Remote or Hybrid",
   "salary_range": "Competitive",
-  
   "education": {
-    "degree": "Bachelor of Science in Computer Science",
+    "degree": "B.Tech in Computer Science and Engineering",
     "university": "Madan Mohan Malaviya University of Technology",
     "graduation_year": "2026",
     "gpa": "8.25/10",
@@ -58,21 +50,16 @@
       "Computer Networks"
     ]
   },
-  
   "certifications": [
-     "Accenture Nordics - Software Engineering Job Simulation Mastering Data, Accenture",
-     "Mastering Data Structure & Algorithms using C and C++, Udemy",
-     "Winter School on Artificial Intelligence - Machine Learning & Learning Technologies, DST",
-     "Operating System: Learn Fundamentals of Operating System, Scaler"
+    "Accenture Nordics - Software Engineering Job Simulation Mastering Data, Accenture",
+    "Mastering Data Structure & Algorithms using C and C++, Udemy",
+    "Winter School on Artificial Intelligence - Machine Learning & Learning Technologies, DST",
+    "Operating System: Learn Fundamentals of Operating System, Scaler"
   ],
-  
   "philosophy": "I believe in writing clean, maintainable code and building solutions that make a real impact. Continuous learning and collaboration are key to success in technology.",
-  
   "fun_facts": [
-    "Built my first website at age 18",
-    "Contributed to Linux kernel documentation",
-    "Enjoys hiking and photography in spare time",
-    "Speaks 3 languages fluently",
-    "Has traveled to 15+ countries"
+    "Built my first website at 18.",
+    "Contributed to Linux kernel documentation.",
+    "Enjoy hiking and photography."
   ]
 }

@@ -68,8 +68,8 @@ session_service = None
 
 # API Key validation
 async def validate_api_key(x_api_key: str = Header(None)):
-    expected_key = os.getenv("AI_SERVICE_API_KEY", "dev-key")
-    if x_api_key != expected_key:
+    expected_key = os.getenv("AI_SERVICE_API_KEY")
+    if not expected_key or x_api_key != expected_key:
         raise HTTPException(status_code=401, detail="Invalid API key")
     return x_api_key
 

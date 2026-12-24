@@ -1,48 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import { usePortfolio } from '../Portfolio';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, Calendar, MapPin, Award, GraduationCap, Briefcase, Star } from 'lucide-react';
 
 const Resume = () => {
-  const [generalInfo, setGeneralInfo] = useState(null);
-  const [experience, setExperience] = useState([]);
-  const [skills, setSkills] = useState(null);
-
-  useEffect(() => {
-    // Load data
-    Promise.all([
-      fetch('/data/general_info.json').then(res => res.json()),
-      fetch('/data/experience.json').then(res => res.json()),
-      fetch('/data/skills.json').then(res => res.json())
-    ])
-    .then(([generalData, experienceData, skillsData]) => {
-      setGeneralInfo(generalData);
-      setExperience(experienceData);
-      setSkills(skillsData);
-    })
-    .catch(error => console.error('Error loading data:', error));
-  }, []);
-
-  const handleDownload = () => {
-    // Create a simple PDF download or link to resume file
-    const link = document.createElement('a');
-    link.href = '/resume.pdf'; // You would need to add this file to public folder
-    link.download = 'Suyash_Mishra_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  if (!generalInfo || !skills) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
+  const { general: generalInfo, experience, skills, projects } = usePortfolio();
 
   const formatDate = (dateString) => {
     if (!dateString) return 'Present';
     return new Date(dateString).toLocaleDateString('en-US', {
+      timeZone: 'UTC',
       year: 'numeric',
       month: 'short'
     });
@@ -50,7 +17,7 @@ const Resume = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="resume max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -62,14 +29,14 @@ const Resume = () => {
             Resume
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
-            A comprehensive overview of my professional journey and skills
+            Experience, education and technical skills
           </p>
           <button
-            onClick={handleDownload}
+            onClick={() => window.print()}
             className="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
           >
             <Download className="w-5 h-5 mr-2" />
-            Download PDF
+            Print or save PDF
           </button>
         </motion.div>
 
@@ -96,9 +63,6 @@ const Resume = () => {
                   </div>
                   <div className="flex items-center justify-center md:justify-start space-x-2">
                     <span>{generalInfo.email}</span>
-                  </div>
-                  <div className="flex items-center justify-center md:justify-start space-x-2">
-                    <span>{generalInfo.phone}</span>
                   </div>
                 </div>
               </div>
@@ -136,7 +100,7 @@ const Resume = () => {
                   {generalInfo.education.university}
                 </p>
                 <p className="text-gray-500 dark:text-gray-500 text-sm mb-4">
-                  Expected Graduation: {generalInfo.education.graduation_year}
+                  Class of {generalInfo.education.graduation_year}
                 </p>
                 <div>
                   <h5 className="font-medium text-gray-900 dark:text-white mb-2">Relevant Coursework:</h5>
@@ -224,6 +188,16 @@ const Resume = () => {
                   </motion.div>
                 ))}
               </div>
+            </section>
+
+            <section>
+              <h3 className="text-2xl font-bold dark:text-white mb-4">Selected projects</h3>
+              {projects.filter(project => project.featured).map(project => (
+                <div key={project.title} className="mb-4">
+                  <h4 className="font-semibold dark:text-white">{project.title}</h4>
+                  <p className="text-gray-700 dark:text-gray-300">{project.description}</p>
+                </div>
+              ))}
             </section>
 
             {/* Key Skills */}

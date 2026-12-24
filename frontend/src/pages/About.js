@@ -1,56 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import { usePortfolio, apiUrl } from '../Portfolio';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Award, MapPin, Calendar, Heart, Target, Lightbulb } from 'lucide-react';
 
 const About = () => {
-  const [generalInfo, setGeneralInfo] = useState(null);
-  const [profileData, setProfileData] = useState(null);
-  const [skills, setSkills] = useState(null);
-
-  useEffect(() => {
-    // Load data
-    const timestamp = new Date().getTime();
-    Promise.all([
-      fetch('/data/general_info.json').then(res => res.json()),
-      fetch('/data/skills.json').then(res => res.json()),
-      fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:4000'}/api/profile?t=${timestamp}`).then(res => res.json()).catch(() => ({}))
-    ])
-    .then(([generalData, skillsData, profileDataResult]) => {
-      console.log('About page - Profile data loaded:', profileDataResult);
-      setGeneralInfo(generalData);
-      setSkills(skillsData);
-      setProfileData(profileDataResult);
-    })
-    .catch(error => console.error('Error loading data:', error));
-  }, []);
-
-  if (!generalInfo || !skills) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
-
-  const getSkillColor = (level) => {
-    switch (level) {
-      case 'expert': return 'bg-green-500';
-      case 'advanced': return 'bg-blue-500';
-      case 'intermediate': return 'bg-yellow-500';
-      case 'beginner': return 'bg-gray-500';
-      default: return 'bg-gray-500';
-    }
-  };
-
-  const getSkillWidth = (level) => {
-    switch (level) {
-      case 'expert': return 'w-full';
-      case 'advanced': return 'w-4/5';
-      case 'intermediate': return 'w-3/5';
-      case 'beginner': return 'w-2/5';
-      default: return 'w-2/5';
-    }
-  };
+  const { general: generalInfo, skills, profilePhoto } = usePortfolio();
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 py-12">
@@ -81,35 +36,15 @@ const About = () => {
             <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 sticky top-8">
               <div className="text-center mb-8">
                 <div className="w-32 h-32 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-bold relative overflow-hidden">
-                  {profileData?.profilePhoto ? (
-                    <img 
-                      src={`${process.env.REACT_APP_API_URL || 'http://localhost:4000'}${profileData.profilePhoto}?t=${Date.now()}`}
-                      alt={profileData.name || generalInfo?.name || 'Profile'}
-                      className="w-full h-full object-cover rounded-full"
-                      crossOrigin="anonymous"
-                      onLoad={() => console.log('Profile image loaded successfully')}
-                      onError={(e) => {
-                        console.log('Profile image failed to load:', e.target.src);
-                        e.target.style.display = 'none';
-                        if (e.target.nextSibling) {
-                          e.target.nextSibling.style.display = 'flex';
-                        }
-                      }}
-                      style={{ display: 'block' }}
-                    />
-                  ) : null}
-                  <div 
-                    className="absolute inset-0 flex items-center justify-center text-white text-4xl font-bold"
-                    style={{ display: profileData?.profilePhoto ? 'none' : 'flex' }}
-                  >
-                    {profileData?.name ? profileData.name.split(' ').map(n => n[0]).join('') : 'SM'}
-                  </div>
+                  {profilePhoto && !photoFailed ? (
+                    <img src={apiUrl + profilePhoto} alt={generalInfo.name} className="w-full h-full object-cover" onError={() => setPhotoFailed(true)} />
+                  ) : 'SM'}
                 </div>
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                  {profileData?.name || generalInfo.name}
+                  {generalInfo.name}
                 </h2>
                 <p className="text-blue-600 dark:text-blue-400 font-medium mb-4">
-                  {profileData?.position || generalInfo.title}
+                  {generalInfo.title}
                 </p>
               </div>
 
@@ -120,7 +55,7 @@ const About = () => {
                 </div>
                 <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-400">
                   <Calendar className="w-5 h-5" />
-                  <span>Graduating {generalInfo.education.graduation_year}</span>
+                  <span>Class of {generalInfo.education.graduation_year}</span>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-400">
                   <Award className="w-5 h-5" />
@@ -251,14 +186,6 @@ const About = () => {
                           <span className="text-sm text-gray-500 dark:text-gray-400 capitalize">
                             {skill.level}
                           </span>
-                        </div>
-                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                          <div
-                            className={`h-2 rounded-full ${getSkillColor(skill.level)} ${getSkillWidth(skill.level)}`}
-                          ></div>
-                        </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                          {skill.yearsOfExperience} year{skill.yearsOfExperience !== 1 ? 's' : ''} experience
                         </div>
                       </div>
                     ))}

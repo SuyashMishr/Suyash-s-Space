@@ -31,6 +31,7 @@ const registerValidation = [
 const loginValidation = [
   body('username')
     .optional()
+    .isString().bail()
     .notEmpty()
     .withMessage('Username cannot be empty'),
   body('email')
@@ -57,7 +58,7 @@ router.post('/register', registerValidation, async (req, res) => {
     if (!errors.isEmpty()) {
       return res.status(400).json({
         error: 'Validation failed',
-        details: errors.array(),
+        details: errors.array().map(({ path, msg }) => ({ path, msg })),
         confidential: true
       });
     }
@@ -65,7 +66,7 @@ router.post('/register', registerValidation, async (req, res) => {
     const { username, email, password, adminKey } = req.body;
 
     // Check admin key for registration
-    if (adminKey !== process.env.ADMIN_REGISTRATION_KEY) {
+    if (!process.env.ADMIN_REGISTRATION_KEY || adminKey !== process.env.ADMIN_REGISTRATION_KEY) {
       return res.status(403).json({
         error: 'Invalid admin key. Registration not allowed.',
         confidential: true
@@ -123,7 +124,7 @@ router.post('/login', loginValidation, async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'Validation failed',
-        errors: errors.array(),
+        errors: errors.array().map(({ path, msg }) => ({ path, msg })),
         confidential: true
       });
     }
@@ -133,7 +134,7 @@ router.post('/login', loginValidation, async (req, res) => {
     // Find user by username or email
     const query = username ? { username } : { email };
     const user = await User.findOne(query);
-    if (!user) {
+    if (!user || !user.isActive) {
       return res.status(401).json({
         success: false,
         message: 'Invalid credentials',

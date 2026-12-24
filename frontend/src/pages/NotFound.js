@@ -51,7 +51,7 @@ const NotFound = () => {
             <div className="flex items-center justify-center space-x-2 mb-2">
               <Shield className="w-5 h-5 text-red-600 dark:text-red-400" />
               <span className="text-sm font-medium text-red-800 dark:text-red-300">
-                CONFIDENTIAL SYSTEM
+                Suyash Mishra
               </span>
             </div>
             <div className="flex items-center justify-center space-x-2">
@@ -131,7 +131,7 @@ const NotFound = () => {
             transition={{ duration: 0.8, delay: 1.2 }}
             className="mt-8 text-xs text-gray-400 dark:text-gray-600"
           >
-            <p>CONFIDENTIAL - Portfolio Website</p>
+            <p>Portfolio</p>
             <p>© 2024 Suyash Mishra. All rights reserved.</p>
           </motion.div>
         </motion.div>
