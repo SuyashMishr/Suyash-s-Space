@@ -47,10 +47,7 @@ export function PortfolioProvider({ children }) {
       <button className="mt-4 rounded-lg bg-blue-700 px-5 py-3 text-white" onClick={() => window.location.reload()}>Try again</button>
     </div>
   );
-  if (!portfolio) return <div className="wrap intro" role="status">
-    <div><h1>Suyash Mishra</h1><p>Loading portfolio…</p></div>
-    <img className="hero-art" src="/summit.webp" alt="" />
-  </div>;
+  if (!portfolio) return <p role="status" className="p-12 text-center dark:text-white">Loading portfolio…</p>;
   return <Portfolio.Provider value={portfolio}>{children}</Portfolio.Provider>;
 }
 
