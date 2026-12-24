@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Camera, Upload, User, FileText, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:4000';
+const apiUrl = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'production' ? 'https://suyash-s-space-1.onrender.com' : 'http://localhost:4000');
 
 const Profile = () => {
   const [profile, setProfile] = useState({

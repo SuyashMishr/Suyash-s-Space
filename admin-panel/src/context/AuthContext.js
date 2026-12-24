@@ -13,7 +13,7 @@ export const useAuth = () => {
 };
 
 // Configure axios defaults for admin panel
-axios.defaults.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:4000';
+axios.defaults.baseURL = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'production' ? 'https://suyash-s-space-1.onrender.com' : 'http://localhost:4000');
 axios.defaults.withCredentials = true;
 
 export const AuthProvider = ({ children }) => {

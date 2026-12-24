@@ -2,19 +2,20 @@
 FROM node:18-alpine AS builder
 
 # Set working directory
-WORKDIR /app
+WORKDIR /app/frontend
 
 # Copy package files
-COPY package*.json ./
+COPY frontend/package*.json ./
 
 # Install dependencies
 RUN npm ci --silent
 
 # Copy source code
-COPY . .
+COPY frontend/ ./
+COPY backend/data/ /app/backend/data/
 
 # Build arguments
-ARG REACT_APP_API_URL=http://localhost:5000/api
+ARG REACT_APP_API_URL=http://localhost:5000
 ARG REACT_APP_ENVIRONMENT=production
 
 # Set environment variables
@@ -32,15 +33,10 @@ FROM nginx:1.25-alpine AS production
 RUN apk add --no-cache curl
 
 # Copy custom nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy built application from builder stage
-COPY --from=builder /app/build /usr/share/nginx/html
-
-# Add security headers and robots.txt
-RUN echo "User-agent: *" > /usr/share/nginx/html/robots.txt && \
-    echo "Disallow: /" >> /usr/share/nginx/html/robots.txt && \
-    echo "Noindex: /" >> /usr/share/nginx/html/robots.txt
+COPY --from=builder /app/frontend/build /usr/share/nginx/html
 
 # Create non-root user
 RUN addgroup -g 1001 -S nginx-user && \

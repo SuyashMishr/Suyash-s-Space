@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 
-const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:4000';
+const apiUrl = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'production' ? 'https://suyash-s-space-1.onrender.com' : 'http://localhost:4000');
 
 const Projects = () => {
   const [projects, setProjects] = useState([]);
