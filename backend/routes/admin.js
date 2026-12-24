@@ -115,6 +115,7 @@ router.get('/dashboard', async (req, res) => {
           inProgress: inProgressProjects,
           byCategory: projectsByCategory
         },
+        unreadMessages: await ContactMessage.countDocuments({ status: 'new' }),
         users: {
           total: totalUsers
         },

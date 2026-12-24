@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -9,33 +9,6 @@ import Projects from './pages/Projects';
 import Messages from './pages/Messages';
 import Profile from './pages/Profile';
 import './index.css';
-
-// Global error handler for browser extension errors
-const setupGlobalErrorHandler = () => {
-  // Suppress browser extension errors
-  const originalError = console.error;
-  console.error = (...args) => {
-    const message = args[0];
-    if (typeof message === 'string') {
-      // Suppress specific extension-related errors
-      if (message.includes('Extension') || 
-          message.includes('runtime.lastError') ||
-          message.includes('utils.js') ||
-          message.includes('extensionState.js') ||
-          message.includes('heuristicsRedefinitions.js')) {
-        return; // Don't log extension errors
-      }
-    }
-    originalError.apply(console, args);
-  };
-
-  // Handle unhandled promise rejections
-  window.addEventListener('unhandledrejection', (event) => {
-    if (event.reason?.code === 'ERR_NETWORK' || event.reason?.code === 'ERR_CONNECTION_REFUSED') {
-      event.preventDefault(); // Suppress network errors during development
-    }
-  });
-};
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -121,11 +94,6 @@ const AppRouter = () => {
 
 // Main App Component
 function App() {
-  // Setup global error handler on component mount
-  useEffect(() => {
-    setupGlobalErrorHandler();
-  }, []);
-
   return (
     <AuthProvider>
       <div className="App">

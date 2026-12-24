@@ -15,6 +15,7 @@ export const useAuth = () => {
 // Configure axios defaults for admin panel
 axios.defaults.baseURL = process.env.REACT_APP_API_URL || (process.env.NODE_ENV === 'production' ? 'https://suyash-s-space-1.onrender.com' : 'http://localhost:4000');
 axios.defaults.withCredentials = true;
+axios.defaults.timeout = 12000;
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -50,7 +51,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       const response = await axios.get('/api/auth/verify');
-      if (response.data.success) {
+      if (response.data.success && response.data.user?.role === 'admin') {
         setUser(response.data.user);
         setIsAuthenticated(true);
       } else {
@@ -79,7 +80,7 @@ export const AuthProvider = ({ children }) => {
 
       const { token, user: userData } = response.data;
 
-      // Store token with admin prefix
+      if (userData?.role !== 'admin') return { success: false, error: 'Admin access required.' };
       localStorage.setItem('admin-token', token);
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
@@ -87,11 +88,11 @@ export const AuthProvider = ({ children }) => {
       setUser(userData);
       setIsAuthenticated(true);
 
-      toast.success('Login successful!');
       return { success: true };
     } catch (error) {
-      const message = error.response?.data?.error || 'Login failed';
-      toast.error(message);
+      const message = !error.response || error.response.status >= 500
+        ? 'The portfolio service is unavailable. Try again later.'
+        : error.response.data.message || 'Sign-in failed.';
       return { 
         success: false, 
         error: message,
@@ -107,7 +108,7 @@ export const AuthProvider = ({ children }) => {
       setLoading(true);
       const response = await axios.post('/api/auth/register', userData);
 
-      if (response.data.success) {
+      if (response.data.success && response.data.user?.role === 'admin') {
         toast.success('Registration successful! Please login.');
         return { success: true };
       }

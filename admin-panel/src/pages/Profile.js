@@ -17,6 +17,7 @@ const Profile = () => {
     profilePhoto: null,
     resume: null
   });
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [photoPreview, setPhotoPreview] = useState(null);
 
@@ -33,6 +34,7 @@ const Profile = () => {
         }
       });
       
+      if (!response.ok) throw new Error("Could not load data");
       if (response.ok) {
         const data = await response.json();
         setProfile(data);
@@ -41,6 +43,7 @@ const Profile = () => {
         }
       }
     } catch (error) {
+      setLoadFailed(true);
       console.error('Error fetching profile:', error);
     }
   };
@@ -114,6 +117,11 @@ const Profile = () => {
       setLoading(false);
     }
   };
+
+  if (loadFailed) return <div role="alert" className="overview">
+    <h1>Couldn’t load profile</h1>
+    <button onClick={() => window.location.reload()}>Try again</button>
+  </div>;
 
   return (
     <div className="space-y-6">

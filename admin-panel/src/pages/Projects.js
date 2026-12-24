@@ -24,6 +24,7 @@ const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const [formData, setFormData] = useState({
@@ -66,11 +67,13 @@ const Projects = () => {
         },
       });
 
+      if (!response.ok) throw new Error("Could not load data");
       if (response.ok) {
         const data = await response.json();
         setProjects(data.projects || []);
       }
     } catch (error) {
+      setLoadFailed(true);
       console.error('Failed to fetch projects:', error);
     } finally {
       setLoading(false);
@@ -258,6 +261,11 @@ const Projects = () => {
     setSelectedProject(null);
     resetForm();
   };
+
+  if (loadFailed) return <div role="alert" className="overview">
+    <h1>Couldn’t load projects</h1>
+    <button onClick={() => window.location.reload()}>Try again</button>
+  </div>;
 
   if (loading) {
     return (

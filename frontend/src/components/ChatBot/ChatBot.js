@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Send, Bot, User, Minimize2, Maximize2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { X, Send, Bot, User } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
 import axios from 'axios';
 import { apiUrl } from '../../Portfolio';
 import toast from 'react-hot-toast';
@@ -16,7 +16,6 @@ const ChatBot = ({ onClose }) => {
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
   const [sessionId, setSessionId] = useState(null);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -134,23 +133,10 @@ const ChatBot = ({ onClose }) => {
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
-        onClick={onClose}
-      >
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.9, opacity: 0 }}
-          className={`bg-white dark:bg-gray-800 rounded-lg shadow-2xl w-full max-w-md transition-all duration-300 ${
-            isMinimized ? 'h-16' : 'h-96'
-          }`}
-          onClick={(e) => e.stopPropagation()}
-        >
+    <Dialog.Root open onOpenChange={open => { if (!open) onClose(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="overlay" />
+        <Dialog.Content aria-describedby={undefined} className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-white dark:bg-gray-800 rounded-xl shadow-xl w-[92%] max-w-md max-h-[88dvh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center space-x-3">
@@ -158,7 +144,7 @@ const ChatBot = ({ onClose }) => {
                 <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white">AI Assistant</h3>
+                <Dialog.Title className="font-semibold text-gray-900 dark:text-white">AI Assistant</Dialog.Title>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   Ask about Suyash's portfolio
                 </p>
@@ -166,13 +152,7 @@ const ChatBot = ({ onClose }) => {
             </div>
             <div className="flex items-center space-x-2">
               <button
-                onClick={() => setIsMinimized(!isMinimized)}
-                className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
-              >
-                {isMinimized ? <Maximize2 className="w-4 h-4" /> : <Minimize2 className="w-4 h-4" />}
-              </button>
-              <button
-                onClick={onClose}
+                aria-label="Close chat" onClick={onClose}
                 className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -180,8 +160,7 @@ const ChatBot = ({ onClose }) => {
             </div>
           </div>
 
-          {!isMinimized && (
-            <>
+
               {/* Messages */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4 h-64">
                 {messages.map((message) => (
@@ -251,7 +230,7 @@ const ChatBot = ({ onClose }) => {
               <div className="border-t border-gray-200 dark:border-gray-700 p-4">
                 <div className="flex space-x-2">
                   <input
-                    ref={inputRef}
+                    ref={inputRef} aria-label="Your question"
                     type="text"
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
@@ -261,7 +240,7 @@ const ChatBot = ({ onClose }) => {
                     disabled={isLoading}
                   />
                   <button
-                    onClick={sendMessage}
+                    aria-label="Send question" onClick={sendMessage}
                     disabled={!inputMessage.trim() || isLoading}
                     className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 text-white p-2 rounded-lg transition-colors"
                   >
@@ -269,11 +248,9 @@ const ChatBot = ({ onClose }) => {
                   </button>
                 </div>
               </div>
-            </>
-          )}
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 };
 

@@ -1,12 +1,11 @@
 import React from 'react';
 import { PortfolioProvider } from './Portfolio';
-import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Outlet, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 // Components
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import ScrollToTop from './components/common/ScrollToTop';
 import ErrorBoundary from './components/common/ErrorBoundary';
 
 // Pages
@@ -25,23 +24,24 @@ import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
 
 // Layout component for consistent page structure
-const Layout = () => (
-  <div className="flex flex-col min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-    {/* Navigation */}
-    <Navbar />
-
-    {/* Main Content */}
-    <main className="flex-grow">
-      <PortfolioProvider><Outlet /></PortfolioProvider>
-    </main>
-
-    {/* Footer */}
-    <Footer />
-
-    {/* Scroll to Top Button */}
-    <ScrollToTop />
-  </div>
-);
+const Layout = () => {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector('main')?.focus({ preventScroll: true });
+  }, [pathname]);
+  return (
+    <PortfolioProvider>
+      <div className="site flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-grow" tabIndex={-1}>
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </PortfolioProvider>
+  );
+};
 
 // Router configuration with future flags
 const router = createBrowserRouter([

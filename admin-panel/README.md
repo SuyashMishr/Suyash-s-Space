@@ -57,12 +57,7 @@ The admin panel will be available at `http://localhost:3000`
 - **CORS Protection** - Restricted cross-origin requests
 - **Input Validation** - All forms validated client and server-side
 
-## 📝 Default Credentials
-
-- **Username:** admin
-- **Password:** Admin123!@#
-
-> ⚠️ **Important:** Change default credentials after first login
+Sign in with the admin account created through the registration endpoint.
 
 ## 🔗 API Endpoints
 

@@ -24,6 +24,7 @@ const Messages = () => {
   const [selectedMessage, setSelectedMessage] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState('all');
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [isReplying, setIsReplying] = useState(false);
   const [replyText, setReplyText] = useState('');
@@ -43,11 +44,13 @@ const Messages = () => {
         },
       });
 
+      if (!response.ok) throw new Error("Could not load data");
       if (response.ok) {
         const data = await response.json();
         setMessages(data.messages || []);
       }
     } catch (error) {
+      setLoadFailed(true);
       console.error('Failed to fetch messages:', error);
     } finally {
       setLoading(false);
@@ -167,6 +170,11 @@ const Messages = () => {
       default: return <Clock className="w-3 h-3" />;
     }
   };
+
+  if (loadFailed) return <div role="alert" className="overview">
+    <h1>Couldn’t load messages</h1>
+    <button onClick={() => window.location.reload()}>Try again</button>
+  </div>;
 
   if (loading) {
     return (
