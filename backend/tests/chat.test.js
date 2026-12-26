@@ -23,6 +23,7 @@ test('chat retries unavailable model routes and fails closed for invalid keys', 
     assert.ok(body.model.endsWith(':free'));
     assert.equal(body.provider.data_collection, 'deny');
     if (calls.length === 1) throw { response: { status: 404 } };
+    if (calls.length === 2) return { data: { choices: [{ message: { content: '' } }] } };
     return { data: { model: body.model, choices: [{ message: { content: 'generated' } }] } };
   });
   const request = () => fetch('http://127.0.0.1:' + server.address().port + '/chat', {
@@ -30,8 +31,8 @@ test('chat retries unavailable model routes and fails closed for invalid keys', 
     body: JSON.stringify({ message: 'Skills' })
   });
   assert.equal((await (await request()).json()).response, 'generated');
-  assert.equal(new Set(calls).size, 2);
+  assert.equal(new Set(calls).size, 3);
   mock.mock.mockImplementation(async () => { throw { response: { status: 401 } }; });
   assert.equal((await request()).status, 503);
-  assert.equal(mock.mock.callCount(), 3);
+  assert.equal(mock.mock.callCount(), 4);
 });

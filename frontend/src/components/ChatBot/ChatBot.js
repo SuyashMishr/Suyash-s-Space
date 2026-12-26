@@ -4,7 +4,12 @@ import axios from 'axios';
 import { apiUrl } from '../../Portfolio';
 import './ChatBot.css';
 
-const topics = ['Projects', 'Skills', 'Experience', 'Contact'];
+const topics = {
+  Projects: 'Which personal projects has Suyash built?',
+  Skills: 'What are Suyash’s strongest technical skills?',
+  Experience: 'What is Suyash’s professional background?',
+  Contact: 'How can I contact Suyash?'
+};
 
 export default function ChatBot() {
   const dialog = useRef(null);
@@ -71,7 +76,7 @@ export default function ChatBot() {
             {busy && <p>Thinking…</p>}
           </div>
           <div className="flex flex-wrap gap-1 px-3">
-            {topics.map(topic => <button key={topic} disabled={busy} onClick={() => send(topic)}
+            {Object.keys(topics).map(topic => <button key={topic} disabled={busy} onClick={() => send(topics[topic])}
               className="rounded-full border border-blue-300 text-blue-700 dark:text-blue-200 hover:bg-blue-50 dark:hover:bg-gray-800 px-2 py-2 text-xs">{topic}</button>)}
           </div>
           <form className="flex gap-2 p-3" onSubmit={e => { e.preventDefault(); send(input.current.value); }}>
