@@ -1,7 +1,7 @@
 import { usePortfolio, projectSlug } from '../Portfolio';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, MessageCircle } from 'lucide-react';
+import { ArrowRight, FileText, MessageCircle } from 'lucide-react';
 import './Home.css';
 import ChatBot from '../components/ChatBot/ChatBot';
 
@@ -17,23 +17,23 @@ const Home = () => {
         <div className="disciplines">
           <div>
             <h2>AI</h2>
-            <p>I designed Prism to classify customer messages for Stitch Fix and trained a document classifier for Honorlock.</p>
+            <p>I build search tools and assistants that help people find answers in large collections of text.</p>
           </div>
           <img className="hero-fox" src="/fox.svg" alt="" width="440" height="400" />
           <div>
             <h2>Full stack</h2>
-            <p>I build React interfaces and Python APIs. My MCP server gives AI agents access to tools based on user roles.</p>
+            <p>I use React and Python to turn prototypes into web apps that people can use on any device.</p>
           </div>
         </div>
         <div className="home-actions">
-          <Link to="/projects">View my work <ArrowRight size={18} /></Link>
-          <Link to="/resume"><Download size={18} /> View résumé</Link>
+          <Link to="/projects">Explore projects <ArrowRight size={18} /></Link>
+          <Link to="/resume"><FileText size={18} /> View résumé</Link>
         </div>
       </section>
 
       <section className="selected-work">
         <div className="work-heading">
-          <h2>Selected work</h2>
+          <h2>Selected personal projects</h2>
           <Link to="/projects">All projects →</Link>
         </div>
         <div className="grid gap-6 md:grid-cols-3">

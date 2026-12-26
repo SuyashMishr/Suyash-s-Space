@@ -35,12 +35,6 @@
       },
       {
         "name": "MCP"
-      },
-      {
-        "name": "FastMCP"
-      },
-      {
-        "name": "PromptQL"
       }
     ],
     "development": [
@@ -85,9 +79,6 @@
     ],
     "deployment": [
       {
-        "name": "Okta"
-      },
-      {
         "name": "Arcade MCP Gateway"
       },
       {
@@ -95,9 +86,6 @@
       },
       {
         "name": "Argo CD"
-      },
-      {
-        "name": "Datadog"
       }
     ]
   },

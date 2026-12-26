@@ -5,21 +5,15 @@
     "startDate": "2026-01-01",
     "endDate": null,
     "current": true,
-    "description": "I build AI applications for enterprise clients and design a reusable system for running agents across multiple tenants.",
+    "description": "I develop AI applications and Python services.",
     "achievements": [
-      "Designed Prism for Stitch Fix to extract and classify customer intents across four business domains.",
-      "Moved inference to the Batch API to manage costs and rate limits.",
-      "Built an MCP server with per-tool authorization and tracing.",
-      "Fine-tuned DINOv2 for identity document classification."
+      "Evaluate language model responses and improve reliability.",
+      "Work with engineering teams to bring prototypes into production."
     ],
     "technologies": [
       "Python",
       "FastAPI",
-      "FastMCP",
-      "PromptQL",
-      "Okta",
-      "Datadog",
-      "DINOv2"
+      "Machine learning"
     ],
     "location": "",
     "confidential": false
@@ -31,19 +25,14 @@
     "startDate": "2025-04-21",
     "endDate": "2026-03-31",
     "current": false,
-    "description": "Built EduSarathi to help schools prepare multilingual lessons, curriculum materials and assessments.",
+    "description": "I developed educational software for teachers and schools.",
     "achievements": [
-      "Developed a question generator using Hugging Face Transformers.",
-      "Added retrieval to ground answers in curriculum material.",
-      "Used profiling tools to identify performance bottlenecks."
+      "Built multilingual learning tools and improved application performance."
     ],
     "technologies": [
       "React",
       "Node.js",
-      "MongoDB",
-      "Express.js",
-      "OpenRouter",
-      "LLMs"
+      "MongoDB"
     ],
     "confidential": false
   },

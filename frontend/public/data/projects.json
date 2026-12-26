@@ -1,63 +1,7 @@
 [
   {
-    "title": "Prism — Stitch Fix",
-    "description": "A configurable platform for classifying customer intent.",
-    "longDescription": "I designed Prism to extract intent from customer messages and classify it using separate taxonomies for warehouse operations, client support, merchandising and loss prevention. I helped deploy the evaluation pipeline and verified output schemas. Moving inference to the Batch API helped manage token costs and rate limits.",
-    "technologies": [
-      "PromptQL",
-      "LLMs",
-      "Batch API"
-    ],
-    "category": "ai",
-    "status": "in-progress",
-    "featured": true,
-    "tags": [
-      "PromptQL",
-      "LLMs",
-      "Batch API"
-    ]
-  },
-  {
-    "title": "Secure MCP server",
-    "description": "Controlled access to internal tools for AI agents.",
-    "longDescription": "I designed a FastMCP server with FastAPI and used Okta roles to control access to individual tools. The Arcade MCP Gateway connects Claude and Codex to the server, and Datadog traces tool calls.",
-    "technologies": [
-      "FastMCP",
-      "FastAPI",
-      "Okta",
-      "Datadog"
-    ],
-    "category": "ai",
-    "status": "completed",
-    "featured": true,
-    "tags": [
-      "FastMCP",
-      "FastAPI",
-      "Okta",
-      "Datadog"
-    ]
-  },
-  {
-    "title": "Honorlock — Document classification",
-    "description": "A DINOv2 model that distinguishes passports, state IDs and other identity documents.",
-    "longDescription": "I compared YOLOv10, CLIP and DINOv2 before fine-tuning DINOv2 on a custom dataset. The classifier identifies document categories and subcategories, including passports and state IDs.",
-    "technologies": [
-      "DINOv2",
-      "CLIP",
-      "YOLOv10"
-    ],
-    "category": "ai",
-    "status": "completed",
-    "featured": true,
-    "tags": [
-      "DINOv2",
-      "CLIP",
-      "YOLOv10"
-    ]
-  },
-  {
     "title": "MMMUTHelpDesk",
-    "description": "A university support assistant for student questions.",
+    "description": "I co-built a chatbot that helps students find answers in university support information.",
     "longDescription": "I co-built a chatbot that combines retrieval with live university support data to answer student questions.",
     "technologies": [
       "RAG",
@@ -65,7 +9,7 @@
     ],
     "category": "ai",
     "status": "completed",
-    "featured": false,
+    "featured": true,
     "tags": [
       "RAG",
       "LLMs"
@@ -73,7 +17,7 @@
   },
   {
     "title": "Suyash's Space",
-    "description": "A React portfolio with a MongoDB content store and a conversational assistant.",
+    "description": "I built this site so visitors can explore my work even when the database is offline.",
     "longDescription": "I built this portfolio to keep project details, résumé content and chatbot answers in sync. The site uses a local snapshot when the API is unavailable, so visitors can still explore the work.",
     "technologies": [
       "React.js",
@@ -85,13 +29,13 @@
     ],
     "category": "web",
     "status": "completed",
-    "featured": false,
+    "featured": true,
     "challenges": [
       "Keeping portfolio content available during service outages.",
       "Separating public project details from private admin data."
     ],
     "solutions": [
-      "Load a curated snapshot while the API responds.",
+      "Load a public snapshot if the API is unavailable.",
       "Publish only projects marked public and exclude private fields."
     ],
     "learnings": [
@@ -111,7 +55,7 @@
   },
   {
     "title": "AyurvaBot",
-    "description": "A retrieval assistant for exploring traditional wellness texts.",
+    "description": "I built a search tool that finds passages in traditional texts and explains them in plain language.",
     "longDescription": "I built a Python application that retrieves passages from traditional texts and uses a language model to explain them through a Gradio interface.",
     "technologies": [
       "Python",
@@ -122,7 +66,7 @@
     ],
     "category": "ai",
     "status": "completed",
-    "featured": false,
+    "featured": true,
     "challenges": [
       "Processing and structuring traditional Ayurveda knowledge into machine-readable format",
       "Fine-tuning language models for domain-specific medical terminology",
@@ -186,54 +130,6 @@
       "MERN",
       "File Sharing",
       "Drag & Drop"
-    ]
-  },
-  {
-    "title": "EduSarathi - AI Teacher Assistant",
-    "description": "Multilingual curriculum and assessment tools for schools with limited resources.",
-    "longDescription": "I built EduSarathi as a Project Associate at the Department of Science & Technology. Teachers can prepare curriculum materials, lesson plans and assessments using open-source language models.",
-    "technologies": [
-      "React",
-      "Express.js",
-      "MongoDB",
-      "Node.js",
-      "OpenRouter"
-    ],
-    "category": "ai",
-    "status": "completed",
-    "featured": false,
-    "currentProgress": [
-      "Question generation system implemented using fine-tuned T5/BERT models",
-      "Basic curriculum mapping and storage functionality",
-      "Backend API endpoints for curriculum management",
-      "Admin panel for curriculum file uploads"
-    ],
-    "challenges": [
-      "Optimizing AI models for low-resource environments and offline functionality",
-      "Implementing explainable AI to justify question selection and difficulty levels",
-      "Creating adaptive assessments based on individual student weaknesses",
-      "Ensuring curriculum alignment with national and state educational standards",
-      "Building multilingual support for diverse regional requirements"
-    ],
-    "solutions": [
-      "Connected curriculum materials to language models through OpenRouter."
-    ],
-    "learnings": [
-      "Advanced NLP model fine-tuning for educational content",
-      "Explainable AI implementation in educational systems",
-      "Curriculum standards analysis and digital mapping",
-      "Edge computing optimization for resource-limited environments",
-      "Educational equity considerations in AI system design"
-    ],
-    "tags": [
-      "EdTech",
-      "AI/ML",
-      "Education",
-      "Adaptive Learning",
-      "Curriculum Design",
-      "Question Generation",
-      "Explainable AI",
-      "Offline-First"
     ]
   }
 ]
