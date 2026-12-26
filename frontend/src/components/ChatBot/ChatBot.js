@@ -1,17 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Send, X, Sparkles } from 'lucide-react';
 import axios from 'axios';
-import { apiUrl, usePortfolio } from '../../Portfolio';
+import { apiUrl } from '../../Portfolio';
 import './ChatBot.css';
 
 const topics = ['Projects', 'Skills', 'Experience', 'Contact'];
 
 export default function ChatBot() {
-  const { general, projects, experience } = usePortfolio();
   const dialog = useRef(null);
   const log = useRef(null);
   const input = useRef(null);
-  const [sessionId] = useState(() => 'session_' + Date.now() + '_' + Math.random().toString(36).slice(2));
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [limited, setLimited] = useState(false);
@@ -20,17 +18,6 @@ export default function ChatBot() {
     log.current.scrollTop = log.current.scrollHeight;
   }, [messages, busy]);
 
-  function publicAnswer(question) {
-    if (/who is (he|suyash)|about (him|suyash)|introduce|^hi$|^hello$/i.test(question)) {
-      return general.name + ' · ' + general.title + ' · ' + general.location;
-    }
-    if (/contact|email|reach|hire/i.test(question)) return 'You can reach Suyash at ' + general.email + '.';
-    if (/project|portfolio|built/i.test(question)) return projects.slice(0, 3).map(p => p.title + ' — ' + p.description).join('\n\n');
-    if (/experience|career|job|work/i.test(question)) return experience.map(job => job.position + ' at ' + job.company).join('\n');
-    if (/skill|stack|technology|expertise/i.test(question)) return general.specializations?.join(' · ') || general.summary;
-    return 'Live chat is unavailable. Choose a topic below for a quick answer, or email ' + general.email + '.';
-  }
-
   async function send(text) {
     const question = text.trim();
     if (!question || busy) return;
@@ -38,18 +25,19 @@ export default function ChatBot() {
     input.current.focus();
     setMessages(prev => [...prev, { question }]);
     setBusy(true);
-    let answer;
     try {
-      if (!topics.includes(question)) {
-        const { data } = await axios.post(apiUrl + '/api/chatbot/chat',
-          { message: question, sessionId, userIP: 'web-client' }, { timeout: 10000 });
-        if (data.fallback || !data.success || typeof data.response !== 'string') throw new Error();
-        setLimited(false); answer = data.response;
-      }
-    } catch {
+      const { data } = await axios.post(apiUrl + '/api/chatbot/chat',
+        { message: question }, { timeout: 65000 });
+      if (!data.success || !data.model || !data.response) throw new Error();
+      setLimited(false);
+      setMessages(prev => [...prev, { answer: data.response }]);
+    } catch (error) {
       setLimited(true);
+      const answer = error.response?.status === 429
+        ? 'The chat limit has been reached. Please try again later.'
+        : 'The AI couldn’t respond. Please try again shortly.';
+      setMessages(prev => [...prev, { answer }]);
     } finally {
-      setMessages(prev => [...prev, { answer: answer || publicAnswer(question) }]);
       setBusy(false);
     }
   }
@@ -68,12 +56,12 @@ export default function ChatBot() {
             <img src="/fox.svg" alt="" width="46" height="42" />
             <div className="flex-1">
               <h2 id="fox-heading" className="font-semibold">Suyash’s AI assistant</h2>
-              <p className="text-xs text-blue-200">{limited ? 'AI offline · Quick answers available' : 'Portfolio chat'}</p>
+              <p className="text-xs text-blue-200">{limited ? 'AI temporarily unavailable' : 'Powered by OpenRouter'}</p>
             </div>
             <button aria-label="Close chat" className="p-2 rounded-full hover:bg-gray-700" onClick={() => dialog.current.close()}><X size={20} /></button>
           </div>
           <div role="log" aria-label="Conversation" ref={log} className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 text-sm leading-relaxed">
-            <p>Hi! What would you like to know about Suyash?</p>
+            <p>What would you like to know about Suyash? Questions go to OpenRouter. Please leave out private information.</p>
             {messages.map(({question, answer}, index) => (
               <p key={index} className={'rounded-2xl px-4 py-3 whitespace-pre-line break-words ' +
                 (question ? 'ml-auto w-fit bg-blue-700 text-white' : 'bg-gray-100 dark:bg-gray-800')}>
