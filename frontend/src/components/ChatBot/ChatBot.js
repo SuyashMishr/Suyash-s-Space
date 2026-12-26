@@ -21,6 +21,9 @@ export default function ChatBot() {
   }, [messages, busy]);
 
   function publicAnswer(question) {
+    if (/who is (he|suyash)|about (him|suyash)|introduce|^hi$|^hello$/i.test(question)) {
+      return general.name + ' · ' + general.title + ' · ' + general.location;
+    }
     if (/contact|email|reach|hire/i.test(question)) return 'You can reach Suyash at ' + general.email + '.';
     if (/project|portfolio|built/i.test(question)) return projects.slice(0, 3).map(p => p.title + ' — ' + p.description).join('\n\n');
     if (/experience|career|job|work/i.test(question)) return experience.map(job => job.position + ' at ' + job.company).join('\n');

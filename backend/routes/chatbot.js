@@ -4,6 +4,7 @@ const axios = require('axios');
 const rateLimit = require('express-rate-limit');
 
 const router = express.Router();
+const documents = require('./chatDocuments');
 
 // Rate limiting for chatbot
 const chatbotLimiter = rateLimit({
@@ -21,7 +22,7 @@ const chatValidation = [
     .isLength({ min: 1, max: 500 })
     .withMessage('Message must be between 1 and 500 characters')
     .trim()
-    .escape(),
+    .notEmpty(),
   body('sessionId')
     .optional()
     .isLength({ min: 1, max: 100 })
@@ -41,7 +42,7 @@ router.post('/chat', chatbotLimiter, chatValidation, async (req, res) => {
     }
 
     const { message, sessionId } = req.body;
-    const userIP = req.ip;
+
 
     try {
       if (!process.env.AI_SERVICE_API_KEY) throw new Error('AI service not configured');
@@ -51,7 +52,7 @@ router.post('/chat', chatbotLimiter, chatValidation, async (req, res) => {
         {
           message,
           sessionId: sessionId || `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-          userIP
+          documents
         },
         {
           timeout: 8000, // Reduced to 8 second timeout for faster response
@@ -62,6 +63,7 @@ router.post('/chat', chatbotLimiter, chatValidation, async (req, res) => {
         }
       );
 
+      if (!aiResponse.data.response) throw new Error('Invalid assistant response');
       const { response, sessionId: returnedSessionId, confidence, sources } = aiResponse.data;
 
       res.json({
@@ -75,7 +77,7 @@ router.post('/chat', chatbotLimiter, chatValidation, async (req, res) => {
       });
 
     } catch (aiError) {
-      console.error('AI service error:', aiError.message);
+      console.error('AI service error:', aiError.response?.status || aiError.code || 'configuration');
 
       // Fallback response when AI service is unavailable
       const fallbackResponse = getFallbackResponse(message);

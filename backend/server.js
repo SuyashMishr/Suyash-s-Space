@@ -97,14 +97,24 @@ app.use((req, res, next) => {
 
 const { router: portfolioRoutes, initializePortfolio } = require('./routes/portfolio');
 let ready = false;
-if (process.env.MONGODB_URI) {
-  mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
-    .then(initializePortfolio)
-    .then(() => { ready = true; })
-    .catch(() => console.error('MongoDB connection or portfolio initialization failed'));
-} else {
-  console.error('MONGODB_URI is required for database access');
+async function startDatabase(delay = 5000) {
+  if (!process.env.MONGODB_URI) {
+    console.error('MONGODB_URI is required for database access');
+    return;
+  }
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 15000 });
+    }
+    await initializePortfolio();
+    ready = true;
+  } catch (error) {
+    // Avoid logging connection strings, hostnames or database contents.
+    console.error('Portfolio startup:', error.name, error.code || error.cause?.code || 'unknown');
+    setTimeout(() => startDatabase(Math.min(delay * 2, 120000)), delay).unref();
+  }
 }
+startDatabase();
 
 app.use('/api/portfolio', portfolioRoutes);
 // Routes
