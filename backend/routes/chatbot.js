@@ -55,13 +55,12 @@ async function generate(question, key) {
           { role: 'user', content: question }
         ],
         provider: { data_collection: 'deny' },
-        reasoning: { effort: 'none' },
         temperature: 0.2,
-        max_tokens: 900
+        max_tokens: 1800
       }, {
         headers: { Authorization: 'Bearer ' + key },
         maxRedirects: 0,
-        timeout: Math.min(14000, Math.max(1, deadline - Date.now()))
+        timeout: Math.min(18000, Math.max(1, deadline - Date.now()))
       });
       if (result.data.choices?.[0]?.message?.content?.trim()) return result;
       if (Date.now() >= deadline) break;
