@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 // Components
+import ChatBot from './components/ChatBot/ChatBot';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -32,7 +33,7 @@ const Layout = () => (
 
     {/* Main Content */}
     <main className="flex-grow">
-      <PortfolioProvider><Outlet /></PortfolioProvider>
+      <PortfolioProvider><Outlet /><ChatBot /></PortfolioProvider>
     </main>
 
     {/* Footer */}

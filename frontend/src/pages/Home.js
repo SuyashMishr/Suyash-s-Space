@@ -1,13 +1,11 @@
 import { usePortfolio, projectSlug } from '../Portfolio';
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText, MessageCircle } from 'lucide-react';
+import { ArrowRight, FileText } from 'lucide-react';
 import './Home.css';
-import ChatBot from '../components/ChatBot/ChatBot';
 
 const Home = () => {
   const { general: generalInfo, projects } = usePortfolio();
-  const [showChatBot, setShowChatBot] = useState(false);
 
 
   return (
@@ -50,13 +48,8 @@ const Home = () => {
       </section>
       <section className="home-actions pb-16">
         <Link to="/contact">Get in touch <ArrowRight size={18} /></Link>
-        <button onClick={() => setShowChatBot(true)}><MessageCircle size={18} /> Ask AI Assistant</button>
       </section>
 
-      {/* ChatBot */}
-      {showChatBot && (
-        <ChatBot onClose={() => setShowChatBot(false)} />
-      )}
     </div>
   );
 };

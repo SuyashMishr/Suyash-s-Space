@@ -1,0 +1,32 @@
+.fox-launch, dialog.fox-chat {
+  position: fixed;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  box-shadow: 0 10px 32px #0b204838, 0 2px 6px #0b20481c;
+}
+.fox-launch {
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(120deg,#101c38,#1548b9);
+  color: white;
+  border: 1px solid #91afff;
+  border-radius: 40px;
+  padding: 7px 18px 7px 8px;
+  font-weight: 600;
+}
+.fox-launch:hover { box-shadow: 0 6px 24px #2563eb66; }
+dialog.fox-chat {
+  width: min(390px, calc(100vw - 2rem));
+  height: min(540px, 90dvh);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+}
+.fox-chat::backdrop { background: #0c19332b; }
+@media (max-width: 640px) {
+  .fox-launch { padding: 7px; }
+  .fox-launch span, .fox-launch svg { display: none; }
+}
