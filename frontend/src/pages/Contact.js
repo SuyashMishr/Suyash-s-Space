@@ -182,11 +182,11 @@ const Contact = () => {
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="text-green-800 dark:text-green-300 font-medium">
-                  Available for new opportunities
+                  {general.availability}
                 </span>
               </div>
               <p className="text-green-700 dark:text-green-400 text-sm mt-2">
-                Currently open to full-time positions and interesting freelance projects
+                {general.work_preference}
               </p>
             </div>
           </motion.div>

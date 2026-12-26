@@ -1,139 +1,103 @@
 {
   "technical": {
-    "frontend": [
+    "applied AI": [
       {
-        "name": "React.js",
-        "level": "expert"
+        "name": "LLM evaluation"
       },
       {
-        "name": "JavaScript",
-        "level": "expert"
+        "name": "RAG"
       },
       {
-        "name": "TypeScript",
-        "level": "advanced"
+        "name": "Fine-tuning"
       },
       {
-        "name": "HTML5",
-        "level": "expert"
+        "name": "NLP"
       },
       {
-        "name": "CSS3",
-        "level": "expert"
+        "name": "Computer vision"
       },
       {
-        "name": "Tailwind CSS",
-        "level": "advanced"
+        "name": "OCR"
       },
       {
-        "name": "Next.js",
-        "level": "advanced"
+        "name": "OpenCV"
+      },
+      {
+        "name": "ONNX"
       }
     ],
-    "backend": [
+    "AI agents": [
       {
-        "name": "Node.js",
-        "level": "expert"
+        "name": "LangGraph"
       },
       {
-        "name": "Express.js",
-        "level": "expert"
+        "name": "LangChain"
       },
       {
-        "name": "Python",
-        "level": "expert"
+        "name": "MCP"
       },
       {
-        "name": "Django",
-        "level": "advanced"
+        "name": "FastMCP"
       },
       {
-        "name": "FastAPI",
-        "level": "advanced"
-      },
-      {
-        "name": "RESTful APIs",
-        "level": "expert"
-      },
-      {
-        "name": "GraphQL",
-        "level": "intermediate"
+        "name": "PromptQL"
       }
     ],
-    "database": [
+    "development": [
       {
-        "name": "MongoDB",
-        "level": "expert"
+        "name": "Python"
       },
       {
-        "name": "MySQL",
-        "level": "intermediate"
+        "name": "FastAPI"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "React"
+      },
+      {
+        "name": "Node.js"
+      },
+      {
+        "name": "C++"
+      },
+      {
+        "name": "Tailwind CSS"
       }
     ],
-    "ai_ml": [
+    "data": [
       {
-        "name": "Machine Learning",
-        "level": "intermediate"
+        "name": "PostgreSQL"
       },
       {
-        "name": "Deep Learning",
-        "level": "intermediate"
+        "name": "pgvector"
       },
       {
-        "name": "TensorFlow",
-        "level": "intermediate"
+        "name": "MongoDB"
       },
       {
-        "name": "PyTorch",
-        "level": "intermediate"
+        "name": "SQL"
       },
       {
-        "name": "Scikit-learn",
-        "level": "advanced"
-      },
-      {
-        "name": "Pandas",
-        "level": "expert"
-      },
-      {
-        "name": "NumPy",
-        "level": "expert"
-      },
-      {
-        "name": "Hugging Face Transformers",
-        "level": "intermediate"
+        "name": "Batch API"
       }
     ],
-    "cloud_devops": [
+    "deployment": [
       {
-        "name": "Docker",
-        "level": "advanced"
+        "name": "Okta"
       },
       {
-        "name": "Kubernetes",
-        "level": "intermediate"
+        "name": "Arcade MCP Gateway"
       },
       {
-        "name": "Google Cloud Platform",
-        "level": "intermediate"
-      }
-    ],
-    "tools": [
-      {
-        "name": "Git",
-        "level": "intermediate"
+        "name": "CircleCI"
       },
       {
-        "name": "GitHub",
-        "level": "intermediate"
+        "name": "Argo CD"
       },
       {
-        "name": "VS Code",
-        "level": "expert"
-      },
-      {
-        "name": "Postman",
-        "level": "advanced"
+        "name": "Datadog"
       }
     ]
   },

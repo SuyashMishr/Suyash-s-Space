@@ -1,11 +1,10 @@
-import { usePortfolio, apiUrl } from '../Portfolio';
-import React, { useState } from 'react';
+import { usePortfolio } from '../Portfolio';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, MapPin, Calendar, Heart, Target, Lightbulb } from 'lucide-react';
 
 const About = () => {
-  const { general: generalInfo, skills, profilePhoto } = usePortfolio();
-  const [photoFailed, setPhotoFailed] = useState(false);
+  const { general: generalInfo, skills } = usePortfolio();
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 py-12">
@@ -35,11 +34,6 @@ const About = () => {
           >
             <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 sticky top-8">
               <div className="text-center mb-8">
-                <div className="w-32 h-32 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-bold relative overflow-hidden">
-                  {profilePhoto && !photoFailed ? (
-                    <img src={apiUrl + profilePhoto} alt={generalInfo.name} className="w-full h-full object-cover" onError={() => setPhotoFailed(true)} />
-                  ) : 'SM'}
-                </div>
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   {generalInfo.name}
                 </h2>
@@ -182,9 +176,6 @@ const About = () => {
                         <div className="flex justify-between items-center mb-2">
                           <span className="font-medium text-gray-900 dark:text-white">
                             {skill.name}
-                          </span>
-                          <span className="text-sm text-gray-500 dark:text-gray-400 capitalize">
-                            {skill.level}
                           </span>
                         </div>
                       </div>

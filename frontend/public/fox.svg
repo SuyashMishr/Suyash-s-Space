@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400">
+<title>Fictional robotic fox</title>
+<defs>
+ <linearGradient id="shell" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#eaf3ff"/><stop offset="1" stop-color="#8099cb"/></linearGradient>
+ <linearGradient id="blue" x2=".75" y2="1"><stop stop-color="#75ecff"/><stop offset=".48" stop-color="#2672ff"/><stop offset="1" stop-color="#162c98"/></linearGradient>
+ <linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#435584"/><stop offset=".5" stop-color="#101d40"/><stop offset="1" stop-color="#080f25"/></linearGradient>
+ <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#639afa"/></pattern>
+ <g id="half" stroke-linejoin="round">
+ <path fill="url(#shell)" d="M95 181Q48 96 62 30Q66 16 82 25L187 115Z"/>
+ <path fill="url(#blue)" d="M105 153Q79 100 81 49L163 120Z"/>
+ <path fill="#112754" d="M110 139L95 82L142 125Z"/>
+ <rect x="55" y="177" width="59" height="81" rx="23" fill="url(#blue)"/>
+ <path fill="url(#shell)" d="M220 91Q100 86 78 199L54 269L108 263L90 289L179 316L220 346Z"/>
+ <path fill="url(#blue)" stroke="none" d="M81 202L63 263L129 248L102 286L181 315L145 235Z"/>
+ <path fill="#fff" stroke="none" d="M90 177Q123 91 220 95L220 110Q145 101 90 177"/>
+ </g>
+ <g id="eye" stroke="none"><ellipse cx="155" cy="216" rx="15" ry="24" fill="#164a93"/><rect x="146" y="196" width="18" height="36" rx="9" fill="#5df7ff"/><circle cx="154" cy="204" r="6" fill="white"/></g>
+</defs>
+<circle cx="220" cy="205" r="176" fill="#e0ecff"/>
+<circle cx="220" cy="205" r="173" fill="url(#dots)"/>
+<ellipse cx="220" cy="370" rx="93" ry="7" fill="#526fbc" opacity=".23"/>
+<g stroke="#101f46" stroke-width="5">
+<use href="#half"/><use href="#half" transform="translate(440) scale(-1 1)"/>
+<path stroke="none" fill="#eaf3ff" d="M214 112h12v50h-12z"/>
+<path fill="url(#glass)" d="M220 175C108 98 51 242 150 264Q188 270 220 307Q252 270 290 264C389 242 332 98 220 175Z"/>
+<path fill="#fff" opacity=".11" stroke="none" d="M104 215Q122 134 220 179Q286 143 319 181Q195 171 104 215"/>
+<use href="#eye"/><use href="#eye" x="130"/>
+<path fill="#5276ba" d="M204 266Q220 261 236 266L220 280Z"/>
+<path fill="url(#blue)" d="M220 105L236 126L220 148L204 126Z"/>
+</g>
+<path fill="#387dff" d="M31 112l5 18 17 5-17 5-5 18-5-18-17-5 17-5zm374 158 5 18 17 5-17 5-5 18-5-18-17-5 17-5z"/>
+</svg>

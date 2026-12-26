@@ -1,0 +1,46 @@
+.identity, .selected-work {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding-block: 60px;
+  color: #171717;
+}
+.identity h1 { font-size: 22px; font-weight: 700; text-align: center; }
+.identity h1 span { display: block; font-weight: 400; font-size: 16px; margin-top: 5px; }
+.disciplines {
+  display: grid;
+  grid-template-columns: 1fr minmax(230px, 32%) 1fr;
+  gap: 4%;
+  align-items: center;
+  margin: 46px auto;
+}
+.disciplines h2 { font-size: clamp(36px, 5vw, 68px); font-weight: 800; letter-spacing: -.065em; line-height: 1.1; }
+.disciplines p, .work-item p, .identity h1 span { color: #525252; line-height: 1.7; }
+.disciplines p { margin-top: 16px; font-size: 17px; }
+.hero-fox { width: 100%; height: auto; }
+.home-actions, .work-heading { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.home-actions a, .home-actions button { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; padding: 14px 18px; }
+.home-actions a:first-child { background: #171717; color: white; border-radius: 6px; }
+.home-actions a:hover, .home-actions button:hover, .work-heading a:hover { text-decoration: underline; }
+.selected-work { border-top: 1px solid #ddd; }
+.work-heading { justify-content: space-between; margin-bottom: 28px; }
+.work-heading h2 { font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
+.work-item { display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #f5f5f5; border-top: 3px solid #222; }
+.work-item:hover { border-color: #1748bc; }
+.work-item span { font-size: 13px; font-weight: 600; color: #1748bc; }
+.work-item h3 { font-weight: 700; font-size: 22px; letter-spacing: -.03em; }
+.work-item p { flex: 1; }
+.dark .identity, .dark .selected-work, .dark .home-actions { color: white; }
+.dark .work-item { background: #1f2937; }
+.dark .work-item span { color: #a9c6ff; }
+.dark .disciplines p, .dark .work-item p, .dark .identity h1 span { color: #d1d5db; }
+.dark .home-actions a:first-child { background: white; color: #171717; }
+@media(max-width: 760px) {
+  .identity, .selected-work { padding-block: 36px; }
+  .disciplines { grid-template-columns: 1fr 1fr; gap: 22px; margin: 30px auto; }
+  .hero-fox { grid-column: 1/-1; grid-row: 1; width: min(245px, 75%); justify-self: center; }
+  .disciplines h2 { font-size: clamp(25px, 7vw, 36px); }
+  .disciplines p { font-size: 15px; margin-top: 10px; }
+  .disciplines { align-items: start; }
+  .home-actions { gap: 6px; font-size: 14px; }
+  .home-actions a, .home-actions button { padding: 12px; }
+}

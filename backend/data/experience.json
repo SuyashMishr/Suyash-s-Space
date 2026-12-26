@@ -1,37 +1,75 @@
 [
   {
+    "company": "InteligenAI",
+    "position": "AI Developer",
+    "startDate": "2026-01-01",
+    "endDate": null,
+    "current": true,
+    "description": "I build AI applications for enterprise clients and design a reusable system for running agents across multiple tenants.",
+    "achievements": [
+      "Designed Prism for Stitch Fix to extract and classify customer intents across four business domains.",
+      "Moved inference to the Batch API to manage costs and rate limits.",
+      "Built an MCP server with per-tool authorization and tracing.",
+      "Fine-tuned DINOv2 for identity document classification."
+    ],
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "FastMCP",
+      "PromptQL",
+      "Okta",
+      "Datadog",
+      "DINOv2"
+    ],
+    "location": "",
+    "confidential": false
+  },
+  {
     "company": "Department of Science & Technology, Government of India",
     "position": "Project Associate",
     "location": "Remote",
     "startDate": "2025-04-21",
-    "endDate": null,
-    "current": true,
-    "description": "Built a multilingual teaching assistant to help teachers plan lessons and generate assessments for schools with limited resources.",
+    "endDate": "2026-03-31",
+    "current": false,
+    "description": "Built EduSarathi to help schools prepare multilingual lessons, curriculum materials and assessments.",
     "achievements": [
       "Developed a question generator using Hugging Face Transformers.",
       "Added retrieval to ground answers in curriculum material.",
       "Used profiling tools to identify performance bottlenecks."
     ],
     "technologies": [
-      "React.js",
+      "React",
       "Node.js",
       "MongoDB",
-      "Docker",
-      "Kubernetes",
-      "TensorFlow",
-      "JavaScript",
-      "Python",
-      "FastAPI",
-      "Git",
-      "GitHub"
+      "Express.js",
+      "OpenRouter",
+      "LLMs"
     ],
+    "confidential": false
+  },
+  {
+    "company": "Avyan AI",
+    "position": "AI/ML Intern",
+    "startDate": "2025-07-01",
+    "endDate": "2025-10-31",
+    "current": false,
+    "description": "Built and optimized AI pipelines for production applications.",
+    "achievements": [
+      "Combined retrieval with language models and fine-tuning."
+    ],
+    "technologies": [
+      "LLMs",
+      "RAG",
+      "Python"
+    ],
+    "location": "",
     "confidential": false
   },
   {
     "company": "IFACET, IIT Kanpur",
     "position": "Training Program",
     "location": "Remote",
-    "startDate": "2024-06-10",
+    "startDate": "2024-07-01",
     "endDate": "2024-08-10",
     "current": false,
     "description": "Built two MERN applications during a full-stack development program.",

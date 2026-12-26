@@ -1,7 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Project = require('../models/Project');
-const User = require('../models/User');
 const router = express.Router();
 
 const Portfolio = mongoose.model('Portfolio', new mongoose.Schema({
@@ -35,14 +34,12 @@ async function initializePortfolio() {
 
 router.get('/', async (req, res) => {
   try {
-    const [content, projects, owner] = await Promise.all([
+    const [content, projects] = await Promise.all([
       Portfolio.findById('public').lean(),
       Project.find({ visibility: 'public', confidential: false })
         .sort({ priority: -1, createdAt: -1 })
         .select('title description longDescription technologies category status featured challenges solutions learnings tags links currentProgress upcomingFeatures')
-        .lean(),
-      User.findOne({ role: 'admin', isActive: true }).sort({ createdAt: 1 })
-        .select('profilePhoto').lean()
+        .lean()
     ]);
     if (!content) return res.sendStatus(503);
     const { general, experience, skills } = content;
@@ -54,7 +51,6 @@ router.get('/', async (req, res) => {
       general: publicInfo,
       experience: experience.filter(job => !job.confidential),
       skills,
-      profilePhoto: owner?.profilePhoto,
       projects: projects.map(({ links, ...project }) => ({
         ...project, github: links?.github, demo: links?.demo || links?.live
       }))

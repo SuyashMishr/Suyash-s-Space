@@ -149,10 +149,12 @@ const Resume = () => {
                       <p className="text-blue-600 dark:text-blue-400 font-medium">
                         {job.company}
                       </p>
+                      {job.location && (
                       <div className="flex items-center space-x-2 text-gray-500 dark:text-gray-400">
                         <MapPin className="w-4 h-4" />
                         <span className="text-sm">{job.location}</span>
                       </div>
+                      )}
                     </div>
                     <p className="text-gray-600 dark:text-gray-400 mb-4">
                       {job.description}
@@ -212,12 +214,9 @@ const Resume = () => {
                       {category.replace('_', ' & ')}
                     </h4>
                     <div className="space-y-3">
-                      {skillList.slice(0, 5).map((skill, index) => (
+                      {skillList.map((skill, index) => (
                         <div key={index} className="flex justify-between items-center">
                           <span className="text-gray-700 dark:text-gray-300">{skill.name}</span>
-                          <span className="text-sm text-blue-600 dark:text-blue-400 capitalize">
-                            {skill.level}
-                          </span>
                         </div>
                       ))}
                     </div>

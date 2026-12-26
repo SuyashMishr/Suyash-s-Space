@@ -1,17 +1,17 @@
 {
   "name": "Suyash Mishra",
-  "title": "AI & Full-Stack Developer",
+  "title": "AI Developer at InteligenAI",
   "location": "Gorakhpur, India",
   "email": "suyashmishraa983@gmail.com",
   "website": "https://suyashspace.netlify.app/",
   "linkedin": "https://www.linkedin.com/in/suyash-mishra-b8667a253/",
   "github": "https://github.com/SuyashMishr",
-  "summary": "I build tools that help teachers prepare lessons and assessments. My work spans Python and language models, React interfaces, and APIs that connect the two.",
+  "summary": "I build Python services and AI applications, from the first prototype to production. My recent work includes intent classification, secure access to tools for AI agents, and computer vision.",
   "specializations": [
-    "Full-Stack Web Development",
-    "AI/ML Integration",
-    "Team Leadership",
-    "Performance Optimization"
+    "AI agents and tool integration",
+    "LLM evaluation and retrieval",
+    "Computer vision",
+    "Full-stack development"
   ],
   "industries": [
     "Technology",
@@ -20,8 +20,9 @@
     "Startups"
   ],
   "achievements": [
+    "Founded and led AI Spark at MMMUT to connect students with industry projects and research.",
     "Finalist at IIT BHU’s Serve-Smart Hackathon (2024–25), selected from over 1,200 entries.",
-    "Solved over 100 data structures and algorithms problems.",
+    "Solved over 250 data structures and algorithms problems across platforms.",
     "Reached a CodeChef rating of 1417.",
     "Qualified for Stage II of the National Talent Search Examination (2019)."
   ],
@@ -40,7 +41,7 @@
     "degree": "B.Tech in Computer Science and Engineering",
     "university": "Madan Mohan Malaviya University of Technology",
     "graduation_year": "2026",
-    "gpa": "8.25/10",
+    "gpa": "8.41/10",
     "relevant_courses": [
       "Data Structures and Algorithms",
       "Software Engineering",
@@ -51,12 +52,14 @@
     ]
   },
   "certifications": [
+    "Building with the Claude API, Introduction to MCP, Claude Code in Action and Introduction to Agent Skills — Anthropic",
+    "Supervised Machine Learning: Regression and Classification — DeepLearning.AI and Stanford University",
     "Accenture Nordics - Software Engineering Job Simulation Mastering Data, Accenture",
     "Mastering Data Structure & Algorithms using C and C++, Udemy",
     "Winter School on Artificial Intelligence - Machine Learning & Learning Technologies, DST",
     "Operating System: Learn Fundamentals of Operating System, Scaler"
   ],
-  "philosophy": "I believe in writing clean, maintainable code and building solutions that make a real impact. Continuous learning and collaboration are key to success in technology.",
+  "philosophy": "I focus on how a model behaves in production. That means checking its outputs, measuring inference costs and controlling which tools it can access.",
   "fun_facts": [
     "Built my first website at 18.",
     "Contributed to Linux kernel documentation.",
