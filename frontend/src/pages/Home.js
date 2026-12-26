@@ -31,7 +31,7 @@ const Home = () => {
 
       <section className="selected-work">
         <div className="work-heading">
-          <h2>Selected personal projects</h2>
+          <h2>Personal Projects</h2>
           <Link to="/projects">All projects →</Link>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
