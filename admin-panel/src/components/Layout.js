@@ -1,10 +1,11 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Briefcase, Inbox, LayoutDashboard, LogOut, UserRound } from 'lucide-react';
+import { Briefcase, FileText, Inbox, LayoutDashboard, LogOut, UserRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const links = [
   ['Overview', 'dashboard', LayoutDashboard],
+  ['Content', 'content', FileText],
   ['Projects', 'projects', Briefcase],
   ['Messages', 'messages', Inbox],
   ['Profile', 'profile', UserRound]

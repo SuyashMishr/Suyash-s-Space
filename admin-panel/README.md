@@ -34,9 +34,11 @@ The admin panel will be available at `http://localhost:3000`
 ## 🌐 Production Deployment
 
 ### Option 1: Netlify
-1. Build the project: `npm run build`
-2. Deploy the `build` folder to Netlify
-3. Configure environment variables in Netlify dashboard
+1. Create a separate Netlify site for this repository and set its base directory to `admin-panel`.
+2. Set `REACT_APP_API_URL` to the backend origin in the Netlify site environment variables.
+3. Deploy the site. `netlify.toml` configures the build, private-page indexing headers, and client-side routes.
+
+The panel uses the existing authenticated admin API. Portfolio copy, skills, and experience are edited in the Content area and saved into the current MongoDB portfolio document; those content edits do not require database migrations.
 
 ### Option 2: Vercel
 1. Connect your repository to Vercel

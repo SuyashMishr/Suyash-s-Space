@@ -11,6 +11,58 @@ const nodemailer = require('nodemailer');
 
 const { Portfolio } = require('./portfolio');
 const router = express.Router();
+// Every endpoint in this router is private, including portfolio content.
+router.use(verifyToken, verifyAdmin);
+
+// Keep portfolio copy editable from the admin workspace. Content lives in a
+// single MongoDB document so ordinary edits never need a schema migration.
+router.get('/portfolio', async (req, res) => {
+  try {
+    const content = await Portfolio.findById('public').lean();
+    if (!content) return res.status(503).json({ error: 'Portfolio content is not ready.' });
+    res.json({ general: content.general, skills: content.skills, experience: content.experience });
+  } catch (error) {
+    console.error('Admin portfolio read failed:', error.name);
+    res.status(503).json({ error: 'Portfolio content is unavailable.' });
+  }
+});
+
+router.put('/portfolio', async (req, res) => {
+  try {
+    const { general, skills, experience } = req.body || {};
+    const updates = {};
+    if (general !== undefined) {
+      if (!general || typeof general !== 'object' || Array.isArray(general) || JSON.stringify(general).length > 50000) {
+        return res.status(400).json({ error: 'Profile details must be a valid object under 50 KB.' });
+      }
+      updates.general = general;
+    }
+    if (skills !== undefined) {
+      if (!skills || typeof skills !== 'object' || Array.isArray(skills) || JSON.stringify(skills).length > 50000) {
+        return res.status(400).json({ error: 'Skills must be a valid object under 50 KB.' });
+      }
+      updates.skills = skills;
+    }
+    if (experience !== undefined) {
+      if (!Array.isArray(experience) || experience.length > 50 || JSON.stringify(experience).length > 100000) {
+        return res.status(400).json({ error: 'Experience must be a list of up to 50 entries under 100 KB.' });
+      }
+      updates.experience = experience;
+    }
+    if (!Object.keys(updates).length) return res.status(400).json({ error: 'No portfolio content was provided.' });
+
+    const content = await Portfolio.findOneAndUpdate(
+      { _id: 'public' },
+      { $set: updates },
+      { new: true, runValidators: true }
+    ).lean();
+    if (!content) return res.status(503).json({ error: 'Portfolio content is not ready.' });
+    res.json({ message: 'Portfolio content saved.', general: content.general, skills: content.skills, experience: content.experience });
+  } catch (error) {
+    console.error('Admin portfolio update failed:', error.name);
+    res.status(400).json({ error: 'Could not save portfolio content. Check the entered data and try again.' });
+  }
+});
 
 // Multer configuration for file uploads
 const storage = multer.diskStorage({
@@ -69,9 +121,6 @@ const upload = multer({
     fileSize: 10 * 1024 * 1024 // 10MB limit
   }
 });
-
-// All routes require admin authentication
-router.use(verifyToken, verifyAdmin);
 
 // Dashboard statistics
 router.get('/dashboard', async (req, res) => {

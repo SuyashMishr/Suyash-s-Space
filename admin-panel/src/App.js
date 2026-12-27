@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
 import Messages from './pages/Messages';
 import Profile from './pages/Profile';
+import PortfolioContent from './pages/PortfolioContent';
 import './index.css';
 
 // Protected Route Component
@@ -55,6 +56,16 @@ const AppRouter = () => {
             <ProtectedRoute>
               <Layout>
                 <Projects />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/content"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <PortfolioContent />
               </Layout>
             </ProtectedRoute>
           }
