@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
-import { Check, CircleAlert, Code2, FileText, RefreshCw, Save, Sparkles } from 'lucide-react';
+import { Check, AlertCircle, Code2, FileText, RefreshCw, Save, Sparkles } from 'lucide-react';
 
 const sections = [
   { id: 'general', label: 'Profile', icon: FileText, title: 'Profile and portfolio copy', hint: 'Edit the text shown across Home, About, Contact, and Resume. Keep the existing field names so the public site can use them.' },
@@ -84,7 +84,7 @@ export default function PortfolioContent() {
   };
 
   if (loading) return <div className="content-page"><p role="status">Loading portfolio content…</p></div>;
-  if (loadError) return <div className="content-page"><div className="content-error" role="alert"><CircleAlert size={19} />{loadError}</div><button className="content-button" onClick={load}><RefreshCw size={17} /> Try again</button></div>;
+  if (loadError) return <div className="content-page"><div className="content-error" role="alert"><AlertCircle size={19} />{loadError}</div><button className="content-button" onClick={load}><RefreshCw size={17} /> Try again</button></div>;
 
   return <div className="content-page">
     <div className="overview-title content-heading">
@@ -101,7 +101,7 @@ export default function PortfolioContent() {
         <label htmlFor="portfolio-json">Content (JSON)</label>
         <textarea id="portfolio-json" className="content-json" spellCheck="false" value={drafts[active] || ''} onChange={event => setDrafts(current => ({ ...current, [active]: event.target.value }))} aria-describedby="content-json-help" />
         <div id="content-json-help" className="content-helper">Use double quotes for text. Keep commas between entries. Your changes appear on the public site after saving.</div>
-        {saveError && <div className="content-error" role="alert"><CircleAlert size={18} />{saveError}</div>}
+        {saveError && <div className="content-error" role="alert"><AlertCircle size={18} />{saveError}</div>}
         {!parsed.valid && drafts[active] && !saveError && <div className="content-validation" role="status">JSON needs attention: {parsed.error}</div>}
         <div className="content-actions"><button className="content-button secondary" disabled={!dirty || saving} onClick={() => { setDrafts(Object.fromEntries(sections.map(section => [section.id, pretty(content[section.id])]))); setSaveError(''); }}>Discard edits</button><button className="content-button" disabled={!dirty || !parsed.valid || saving} onClick={save}>{saving ? <span className="content-spinner" /> : <Save size={17} />}{saving ? 'Saving…' : 'Save changes'}</button></div>
       </div>

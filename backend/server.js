@@ -75,6 +75,7 @@ app.use(cors({
   origin: [
     process.env.FRONTEND_URL, process.env.ADMIN_PANEL_URL,
     'https://suyashspace.netlify.app',
+    'https://suyashadminportal.netlify.app',
     'https://suyash-s-space-1.onrender.com',
     'http://localhost:3000',
     'http://localhost:3001',
