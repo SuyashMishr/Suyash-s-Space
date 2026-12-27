@@ -1,6 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:4000';
+export const apiUrl = (process.env.REACT_APP_API_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://suyash-s-space-1.onrender.com'
+    : 'http://localhost:4000')).replace(/\/+$/, '');
 const Portfolio = createContext(null);
 export const usePortfolio = () => useContext(Portfolio);
 
@@ -10,20 +13,15 @@ async function readJson(url, signal) {
   return response.json();
 }
 
-async function loadPortfolio() {
+async function loadLivePortfolio(timeoutMs) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 3500);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const data = await readJson(apiUrl + '/api/portfolio', controller.signal);
     if (!data.general || !data.skills || !Array.isArray(data.projects) || !Array.isArray(data.experience)) {
       throw new Error('Incomplete portfolio');
     }
     return data;
-  } catch {
-    const [general, skills, experience, projects] = await Promise.all(
-      ['general_info', 'skills', 'experience', 'projects'].map(file => readJson('/data/' + file + '.json'))
-    );
-    return { general, skills, experience, projects, offline: true };
   } finally {
     clearTimeout(timeout);
   }
@@ -34,11 +32,35 @@ export function PortfolioProvider({ children }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let active = true;
-    loadPortfolio().then(data => {
-      if (active) setPortfolio(data);
-    }).catch(() => {
-      if (active) setFailed(true);
-    });
+    async function load() {
+      const live = await loadLivePortfolio(3500).catch(() => null);
+      if (!active) return;
+      if (live) {
+        setPortfolio(live);
+        return;
+      }
+
+      // Show bundled content while Render wakes up, then apply any admin edits.
+      try {
+        const [general, skills, experience, projects] = await Promise.all(
+          ['general_info', 'skills', 'experience', 'projects'].map(file => readJson('/data/' + file + '.json'))
+        );
+        if (active) setPortfolio({ general, skills, experience, projects, offline: true });
+      } catch {
+        if (active) setFailed(true);
+      }
+      if (!active) return;
+      try {
+        const data = await loadLivePortfolio(65000);
+        if (active) {
+          setPortfolio(data);
+          setFailed(false);
+        }
+      } catch {
+        // Keep the bundled content or the retry button visible.
+      }
+    }
+    load();
     return () => { active = false; };
   }, []);
   if (failed) return (
